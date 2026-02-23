@@ -1,1 +1,0 @@
-# geomecanica-subterranea-y-superficial
