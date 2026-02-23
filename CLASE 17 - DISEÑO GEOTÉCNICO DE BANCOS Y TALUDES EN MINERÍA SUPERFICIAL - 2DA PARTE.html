@@ -1,0 +1,3986 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(
+          135deg,
+          var(--color-principal) 0%,
+          var(--color-secundario) 100%
+        );
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--fondo-body-inicio) 0%,
+          var(--fondo-body-fin) 100%
+        );
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(
+          135deg,
+          var(--fondo-oscuro-fuerte) 0%,
+          var(--fondo-oscuro-claro) 100%
+        );
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(
+          135deg,
+          var(--rojo-youtube-claro) 0%,
+          var(--rojo-youtube-fuerte) 100%
+        );
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(
+          135deg,
+          var(--fondo-oscuro-fuerte) 0%,
+          var(--fondo-oscuro-claro) 100%
+        );
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png"
+              alt="EDUMIN Logo"
+              class="logo"
+            />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png"
+              alt="EDUMIN Logo"
+              class="logo compact-logo"
+            />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar en el resumen interactivo…"
+              autocomplete="off"
+            />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">
+                Buscar
+              </button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">
+              Mostrar todo
+            </button>
+            <button class="action-button" onclick="collapseAll()">
+              Colapsar todo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title"
+                >Introducción y puesta en marcha del diplomado</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title"
+                    >Bienvenida, presencia del profesor y organización
+                    inicial</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Inicio de la sesión del diplomado de geomecánica subterránea y superficial con saludo y convocatoria a los asistentes a ponerse en disposición y formular preguntas."
+                  >
+                    Inicio de la sesión del diplomado de geomecánica subterránea
+                    y superficial con saludo y convocatoria a los asistentes a
+                    ponerse en disposición y formular preguntas.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Confirmación de la presencia del profesor Mauricio Riveros y del monitor académico para apoyo técnico y seguimiento de preguntas."
+                  >
+                    Confirmación de la presencia del profesor Mauricio Riveros y
+                    del monitor académico para apoyo técnico y seguimiento de
+                    preguntas.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Indicaciones para que los participantes levanten la mano si tienen consultas durante la exposición y se coordine la interacción."
+                  >
+                    Indicaciones para que los participantes levanten la mano si
+                    tienen consultas durante la exposición y se coordine la
+                    interacción.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=416"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:06:56)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title"
+                    >Objetivos generales de la clase y temario anunciado</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Presentación del temario: métodos de análisis de estabilidad, taludes, límites numéricos, factor de seguridad y recomendaciones según tipo de roca."
+                  >
+                    Presentación del temario: métodos de análisis de
+                    estabilidad, taludes, límites numéricos, factor de seguridad
+                    y recomendaciones según tipo de roca.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Aclaración sobre la estructura de la clase: se revisarán métodos numéricos, softwares y ejemplos aplicados a minería subterránea o superficial."
+                  >
+                    Aclaración sobre la estructura de la clase: se revisarán
+                    métodos numéricos, softwares y ejemplos aplicados a minería
+                    subterránea o superficial.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Mención de que la clase corresponde a la segunda sesión dentro del módulo y que se revisarán modelos y procedimientos prácticos."
+                  >
+                    Mención de que la clase corresponde a la segunda sesión
+                    dentro del módulo y que se revisarán modelos y
+                    procedimientos prácticos.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=450"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:07:30)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title"
+                    >Preparación de material y visualización de
+                    presentaciones</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Procedimiento para compartir presentaciones (PPT) y alineación de los asistentes con la pantalla compartida."
+                  >
+                    Procedimiento para compartir presentaciones (PPT) y
+                    alineación de los asistentes con la pantalla compartida.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Explicación sobre el propósito del material: capacitar en uso de softwares y criterios geomecánicos para evaluar estabilidad."
+                  >
+                    Explicación sobre el propósito del material: capacitar en
+                    uso de softwares y criterios geomecánicos para evaluar
+                    estabilidad.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Breve comentario sobre la necesidad de contar con herramientas de modelamiento y reportes para trámites de auditoría en minería."
+                  >
+                    Breve comentario sobre la necesidad de contar con
+                    herramientas de modelamiento y reportes para trámites de
+                    auditoría en minería.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=496"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:08:16)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title"
+                >Contexto de estudios geomecánicos y requisitos de
+                informes</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title"
+                    >Tipos de informes y momentos en el ciclo minero</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Descripción de las fases: informe preliminar, informe en explotación y informe de cierre para procesos de relleno y restauración."
+                  >
+                    Descripción de las fases: informe preliminar, informe en
+                    explotación y informe de cierre para procesos de relleno y
+                    restauración.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Señalamiento de que los geomecánicos elaboran estudios y modelamientos con métodos numéricos, no únicamente informes estáticos."
+                  >
+                    Señalamiento de que los geomecánicos elaboran estudios y
+                    modelamientos con métodos numéricos, no únicamente informes
+                    estáticos.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Importancia de realizar evaluación geomecánica en todas las unidades para explotar una zona con criterios de seguridad."
+                  >
+                    Importancia de realizar evaluación geomecánica en todas las
+                    unidades para explotar una zona con criterios de seguridad.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=610"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:10:10)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title"
+                    >Factores de seguridad y criterios mínimos exigidos</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Valores de referencia de factor de seguridad: 1.5 para labores permanentes y 1.2 para labores temporales, aplicables en análisis de estabilidad."
+                  >
+                    Valores de referencia de factor de seguridad: 1.5 para
+                    labores permanentes y 1.2 para labores temporales,
+                    aplicables en análisis de estabilidad.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Comentario sobre la necesidad de definir metodología de explotación y geometría de pilares en los modelos."
+                  >
+                    Comentario sobre la necesidad de definir metodología de
+                    explotación y geometría de pilares en los modelos.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Observación acerca de que los resultados numéricos deben soportar decisiones de explotación y sostenimiento."
+                  >
+                    Observación acerca de que los resultados numéricos deben
+                    soportar decisiones de explotación y sostenimiento.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=626"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:10:26)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title"
+                    >Relación entre planeamiento minero y evaluación
+                    geomecánica</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Descripción de la interacción entre el planeador (planning) y el geomecánico: el planeador define rampas, ángulos y disposición de galerías que deben validarse geomecánicamente."
+                  >
+                    Descripción de la interacción entre el planeador (planning)
+                    y el geomecánico: el planeador define rampas, ángulos y
+                    disposición de galerías que deben validarse
+                    geomecánicamente.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Ejemplo de uso de planificaciones rápidas (15 días a un mes) y la necesidad de verificar viabilidad según tipo de roca y propiedades geomecánicas."
+                  >
+                    Ejemplo de uso de planificaciones rápidas (15 días a un mes)
+                    y la necesidad de verificar viabilidad según tipo de roca y
+                    propiedades geomecánicas.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Importancia de definir pilares, sus dimensiones y espaciados con criterios técnicos para seguridad durante explotación."
+                  >
+                    Importancia de definir pilares, sus dimensiones y espaciados
+                    con criterios técnicos para seguridad durante explotación.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=724"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:12:04)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title"
+                >Modelado geológico, datos y caracterización para estudios</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title"
+                    >Componentes del modelo geológico y datos requeridos</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Necesidad de integrar litología, formaciones, alteraciones y presencia de minerales en el modelo geológico del cuerpo mineralizado."
+                  >
+                    Necesidad de integrar litología, formaciones, alteraciones y
+                    presencia de minerales en el modelo geológico del cuerpo
+                    mineralizado.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Relevancia del mapeo y presentación de informes de geología regional y local, estructura y geología estructural para definir distribución y características."
+                  >
+                    Relevancia del mapeo y presentación de informes de geología
+                    regional y local, estructura y geología estructural para
+                    definir distribución y características.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Indicaciones para procesar y presentar los datos orientacionales en forma adecuada para su uso en software (p. ej., dips)."
+                  >
+                    Indicaciones para procesar y presentar los datos
+                    orientacionales en forma adecuada para su uso en software
+                    (p. ej., dips).
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=814"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:13:34)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title"
+                    >Análisis de fracturas, fallas y proyección
+                    orientacional</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Uso de técnicas de proyección estereográfica (astrológráfica / dips) para resumir orientaciones y detectar familias de planos y polos estratigráficos."
+                  >
+                    Uso de técnicas de proyección estereográfica (astrológráfica
+                    / dips) para resumir orientaciones y detectar familias de
+                    planos y polos estratigráficos.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Importancia del mapeo en campo y registro sistemático de orientaciones para identificar cuñas, bloques y posibles inestabilidades."
+                  >
+                    Importancia del mapeo en campo y registro sistemático de
+                    orientaciones para identificar cuñas, bloques y posibles
+                    inestabilidades.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Implicación de las fallas y fracturas en la generación de cuñas y la estabilidad de accesos y labores."
+                  >
+                    Implicación de las fallas y fracturas en la generación de
+                    cuñas y la estabilidad de accesos y labores.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=896"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:14:56)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title"
+                    >Identificación de geometría de explotación y efectos en
+                    estabilidad</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Localización del tajo y rumbo de explotación con relación a las fracturas medidas en campo para evaluar riesgo de cuñas."
+                  >
+                    Localización del tajo y rumbo de explotación con relación a
+                    las fracturas medidas en campo para evaluar riesgo de cuñas.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Observación de que la presencia o ausencia de cuñas y bloques en coronas o accesos determina la necesidad de medidas de sostenimiento."
+                  >
+                    Observación de que la presencia o ausencia de cuñas y
+                    bloques en coronas o accesos determina la necesidad de
+                    medidas de sostenimiento.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Evaluación de zonas cruzadas por labores para anticipar sectores con mayor probabilidad de inestabilidad."
+                  >
+                    Evaluación de zonas cruzadas por labores para anticipar
+                    sectores con mayor probabilidad de inestabilidad.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=915"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:15:15)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title"
+                >Mapeo geomecánico en galería: toma de datos in situ</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title"
+                    >Procedimiento para levantamiento de datos con brújula</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Posicionamiento del observador en el centro de la labor para tomar el rumbo y uso correcto del ojo de pollo y burbuja de la brújula."
+                  >
+                    Posicionamiento del observador en el centro de la labor para
+                    tomar el rumbo y uso correcto del ojo de pollo y burbuja de
+                    la brújula.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Precaución de alejarse de elementos metálicos (malla soldada, clavos) que puedan sesgar la lectura magnética."
+                  >
+                    Precaución de alejarse de elementos metálicos (malla
+                    soldada, clavos) que puedan sesgar la lectura magnética.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Registro de valores de rumbo y anotación sistemática en libreta o disco de mapeo para posterior análisis."
+                  >
+                    Registro de valores de rumbo y anotación sistemática en
+                    libreta o disco de mapeo para posterior análisis.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=1198"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:19:58)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title"
+                    >Medición de buzamiento, dirección y anotación de
+                    polos</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Definición del buzamiento (dip) como la inclinación perpendicular al plano y del dip direction como la dirección de su caída (contra-buzamiento)."
+                  >
+                    Definición del buzamiento (dip) como la inclinación
+                    perpendicular al plano y del dip direction como la dirección
+                    de su caída (contra-buzamiento).
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Procedimiento práctico: trazar la línea de la falla en la pared, medir el rumbo, girar la brújula para obtener el buzamiento perpendicular y anotar la dirección contraria si corresponde."
+                  >
+                    Procedimiento práctico: trazar la línea de la falla en la
+                    pared, medir el rumbo, girar la brújula para obtener el
+                    buzamiento perpendicular y anotar la dirección contraria si
+                    corresponde.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Ejemplo de mediciones tomadas en campo con valores específicos: ejemplos de 50°, 30°, 68° y cálculo de direction (p.ej., 295°) en la práctica mostrada."
+                  >
+                    Ejemplo de mediciones tomadas en campo con valores
+                    específicos: ejemplos de 50°, 30°, 68° y cálculo de
+                    direction (p.ej., 295°) en la práctica mostrada.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=1537"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:25:37)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title"
+                    >Registro de características de las estructuras</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Medición de parámetros como dureza aparente, RQD, persistencia y apertura (ejemplos: dureza entre 50 y 100 MPa, RQD y persistencias de 1 a 3 metros)."
+                  >
+                    Medición de parámetros como dureza aparente, RQD,
+                    persistencia y apertura (ejemplos: dureza entre 50 y 100
+                    MPa, RQD y persistencias de 1 a 3 metros).
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Descripción de textura de los planos (rugosidad), presencia de relleno, alteración y humedad para clasificar la condición de la estructura."
+                  >
+                    Descripción de textura de los planos (rugosidad), presencia
+                    de relleno, alteración y humedad para clasificar la
+                    condición de la estructura.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Notación de apertura menor de 1 a 5 mm, rugosidad ligeramente rugosa y alteración moderada como elementos para valorar estabilidad."
+                  >
+                    Notación de apertura menor de 1 a 5 mm, rugosidad
+                    ligeramente rugosa y alteración moderada como elementos para
+                    valorar estabilidad.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=1944"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:32:24)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title"
+                >Parámetros cuantitativos y clasificación RMR</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title"
+                    >Valores y rangos observados en ejemplos prácticos</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Ejemplos de dureza (50-100 MPa) y de RQD y cómo se miden en tramos de muestreo definidos por metro en la galería."
+                  >
+                    Ejemplos de dureza (50-100 MPa) y de RQD y cómo se miden en
+                    tramos de muestreo definidos por metro en la galería.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Observaciones de porcentajes aproximados de fracturación y clasificación de persistencias con rangos sugeridos para definición de debilidad (1 a 3 metros, 3 a 10 metros)."
+                  >
+                    Observaciones de porcentajes aproximados de fracturación y
+                    clasificación de persistencias con rangos sugeridos para
+                    definición de debilidad (1 a 3 metros, 3 a 10 metros).
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Registro de aperturas menores de 1 a 5 mm como indicador de cierre o apertura relativa en la estructura."
+                  >
+                    Registro de aperturas menores de 1 a 5 mm como indicador de
+                    cierre o apertura relativa en la estructura.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=1956"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:32:36)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title"
+                    >Interpretación de persistencia, apertura y rugosidad</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Definición de persistencia como longitud de la estructura: a mayor persistencia, mayor debilidad; menor persistencia implica mayor competencia."
+                  >
+                    Definición de persistencia como longitud de la estructura: a
+                    mayor persistencia, mayor debilidad; menor persistencia
+                    implica mayor competencia.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Evaluación de rugosidad y presencia de relleno para determinar la fricción y la adherencia entre planos, influyendo en las condiciones de deslizamiento."
+                  >
+                    Evaluación de rugosidad y presencia de relleno para
+                    determinar la fricción y la adherencia entre planos,
+                    influyendo en las condiciones de deslizamiento.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Relación entre alteración (ligera, moderada, severa) y humedad con la clasificación final del estado de la estructura y su riesgo."
+                  >
+                    Relación entre alteración (ligera, moderada, severa) y
+                    humedad con la clasificación final del estado de la
+                    estructura y su riesgo.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=2009"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:33:29)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title"
+                    >Uso de índices y clasificación RMR</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Ejemplo de cálculo rápido: valores numéricos sumados para obtener una puntuación mediante ajuste según orientación (ejemplo de restas y sumas hasta obtener 34 en el cuaderno)."
+                  >
+                    Ejemplo de cálculo rápido: valores numéricos sumados para
+                    obtener una puntuación mediante ajuste según orientación
+                    (ejemplo de restas y sumas hasta obtener 34 en el cuaderno).
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Mención de clasificación RMR y su uso para asignar una clase de roca (ejemplo: RMR 31-40 → roca clase 4) y anotar la descripción completa."
+                  >
+                    Mención de clasificación RMR y su uso para asignar una clase
+                    de roca (ejemplo: RMR 31-40 → roca clase 4) y anotar la
+                    descripción completa.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Aplicación de la clasificación para sugerir sostenimiento y acciones operativas según la clase resultante."
+                  >
+                    Aplicación de la clasificación para sugerir sostenimiento y
+                    acciones operativas según la clase resultante.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=2886"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:48:06)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title"
+                >Registro, recomendaciones operativas y documentación</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title"
+                    >Redacción del cuaderno de mapeo y elementos
+                    obligatorios</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Indicación de los elementos que deben constar en el cuaderno de mapeo: descripción de fallas, relación con el eje de la labor, presencia de bloques sueltos y tipo de roca observado."
+                  >
+                    Indicación de los elementos que deben constar en el cuaderno
+                    de mapeo: descripción de fallas, relación con el eje de la
+                    labor, presencia de bloques sueltos y tipo de roca
+                    observado.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Importancia de incluir fecha, hora, firma del jefe de guardia y del trabajador evaluado para que el registro sea auditable en investigaciones de incidentes."
+                  >
+                    Importancia de incluir fecha, hora, firma del jefe de
+                    guardia y del trabajador evaluado para que el registro sea
+                    auditable en investigaciones de incidentes.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Observación de que el cuaderno debe contener recomendaciones de sostenimiento y acciones inmediatas tras la evaluación."
+                  >
+                    Observación de que el cuaderno debe contener recomendaciones
+                    de sostenimiento y acciones inmediatas tras la evaluación.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=2920"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:48:40)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title"
+                    >Recomendaciones técnicas inmediatas según
+                    observaciones</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Sugerencia de perfilar la sección afectada y proponer sostenimiento temporal o permanente según la severidad (ejemplo de labor temporal con malla y sostenimiento)."
+                  >
+                    Sugerencia de perfilar la sección afectada y proponer
+                    sostenimiento temporal o permanente según la severidad
+                    (ejemplo de labor temporal con malla y sostenimiento).
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Señalamiento de la necesidad de realizar voladuras controladas y sostenimiento posterior según los resultados de la evaluación geomecánica."
+                  >
+                    Señalamiento de la necesidad de realizar voladuras
+                    controladas y sostenimiento posterior según los resultados
+                    de la evaluación geométrica.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Indicación de que la simulación geomecánica servirá para definir el tipo de sostenimiento y las dimensiones requeridas."
+                  >
+                    Indicación de que la simulación geomecánica servirá para
+                    definir el tipo de sostenimiento y las dimensiones
+                    requeridas.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=2966"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:49:26)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title"
+                    >Procedimientos de inspección periódica y
+                    responsabilidad</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Frecuencia recomendada: evaluación geométrica preferentemente diaria o con la periodicidad necesaria según la labor y el riesgo de incidentes."
+                  >
+                    Frecuencia recomendada: evaluación geométrica
+                    preferentemente diaria o con la periodicidad necesaria según
+                    la labor y el riesgo de incidentes.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Responsabilidad del geomecánico de mantener registros completos y actualizados para que, en caso de accidente, la investigación disponga de documentación y evidencia de las revisiones."
+                  >
+                    Responsabilidad del geomecánico de mantener registros
+                    completos y actualizados para que, en caso de accidente, la
+                    investigación disponga de documentación y evidencia de las
+                    revisiones.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Inclusión de datos complementarios en el cuaderno: condiciones de ventilación, presencia de gases, condición del trabajador evaluado y la firma del capataz o responsable operativo."
+                  >
+                    Inclusión de datos complementarios en el cuaderno:
+                    condiciones de ventilación, presencia de gases, condición
+                    del trabajador evaluado y la firma del capataz o responsable
+                    operativo.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=3081"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:51:21)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title"
+                >Uso de software Dips para procesamiento de datos</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title"
+                    >Apertura de proyecto y carga de datos en Dips</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Instrucciones iniciales: abrir una nueva hoja (New) en Dips y trasladar los datos recogidos en campo para su procesamiento."
+                  >
+                    Instrucciones iniciales: abrir una nueva hoja (New) en Dips
+                    y trasladar los datos recogidos en campo para su
+                    procesamiento.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Observación de que los datos del dip van de 0 a 90 y que la dirección tiene un intervalo coherente (ejemplos en el video de 298 a 307°)."
+                  >
+                    Observación de que los datos del dip van de 0 a 90 y que la
+                    dirección tiene un intervalo coherente (ejemplos en el video
+                    de 298 a 307°).
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Recomendación de tener un conjunto de datos representativos para poder generar contornos (isoconcentraciones) y familias."
+                  >
+                    Recomendación de tener un conjunto de datos representativos
+                    para poder generar contornos (isoconcentraciones) y
+                    familias.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=1062"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:17:42)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title"
+                    >Proyección estereográfica, polos y familias</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Explicación de que los puntos en la proyección representan polos estratigráficos y que el conjunto conforma una familia o set de fallas/fracturas."
+                  >
+                    Explicación de que los puntos en la proyección representan
+                    polos estratigráficos y que el conjunto conforma una familia
+                    o set de fallas/fracturas.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Procedimiento para generar contornos (isoconcentraciones) y crear una familia en la herramienta, con la consigna de nombrar la familia de forma consistente (ejemplo: familia uno)."
+                  >
+                    Procedimiento para generar contornos (isoconcentraciones) y
+                    crear una familia en la herramienta, con la consigna de
+                    nombrar la familia de forma consistente (ejemplo: familia
+                    uno).
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Interpretación de contorneado para obtener el promedio del dip y dip direction de la familia, visualización de densidad y concentración en la leyenda del software."
+                  >
+                    Interpretación de contorneado para obtener el promedio del
+                    dip y dip direction de la familia, visualización de densidad
+                    y concentración en la leyenda del software.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=3329"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:55:29)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title"
+                    >Interpretación de resultados del contorneado</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Lectura de la media del dip y la media del dip direction a partir de la familia contorneada (ejemplo mostrado: promedio direction 302°, dip 63°)."
+                  >
+                    Lectura de la media del dip y la media del dip direction a
+                    partir de la familia contorneada (ejemplo mostrado: promedio
+                    direction 302°, dip 63°).
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Análisis de la intensidad (colores claros a oscuros) y parámetros de distribución que ofrece la leyenda para evaluar concentraciones de polos."
+                  >
+                    Análisis de la intensidad (colores claros a oscuros) y
+                    parámetros de distribución que ofrece la leyenda para
+                    evaluar concentraciones de polos.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Uso de la información para definir recomendaciones de sostenimiento, perfilar secciones y simular geomecánicamente las labores."
+                  >
+                    Uso de la información para definir recomendaciones de
+                    sostenimiento, perfilar secciones y simular geomecánicamente
+                    las labores.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=3535"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:58:55)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title"
+                >Consideraciones finales del ejercicio práctico</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title"
+                    >Resumen del flujo práctico completo</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Recapitulación del proceso: toma de datos en campo (rumbo, dip, características), registro en cuaderno, carga en Dips, generación de contornos y obtención de promedios de familias."
+                  >
+                    Recapitulación del proceso: toma de datos en campo (rumbo,
+                    dip, características), registro en cuaderno, carga en Dips,
+                    generación de contornos y obtención de promedios de
+                    familias.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Importancia de tener intervalos coherentes en los datos y la recomendación de reunir una cantidad mínima de mediciones para obtener resultados representativos."
+                  >
+                    Importancia de tener intervalos coherentes en los datos y la
+                    recomendación de reunir una cantidad mínima de mediciones
+                    para obtener resultados representativos.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Observación sobre la utilidad del contorneado y la leyenda del software para extraer valores promedios y densidad de polos que faciliten la toma de decisiones."
+                  >
+                    Observación sobre la utilidad del contorneado y la leyenda
+                    del software para extraer valores promedios y densidad de
+                    polos que faciliten la toma de decisiones.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=3594"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:59:54)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title"
+                    >Propuesta de actividades prácticas y formación
+                    continua</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Plan de realizar ejercicios prácticos con los datos grabados en el video y que los participantes reproduzcan los comandos en su equipo para familiarizarse con Dips."
+                  >
+                    Plan de realizar ejercicios prácticos con los datos grabados
+                    en el video y que los participantes reproduzcan los comandos
+                    en su equipo para familiarizarse con Dips.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Recomendación de revisar y practicar la generación de familias, contorneado y lectura de leyenda para comprender mejor la distribución espacial de las orientaciones."
+                  >
+                    Recomendación de revisar y practicar la generación de
+                    familias, contorneado y lectura de leyenda para comprender
+                    mejor la distribución espacial de las orientaciones.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Invitación a continuar con sesiones posteriores donde se profundice en modelamiento numérico, simulaciones y recomendaciones según tipo de roca y explotación."
+                  >
+                    Invitación a continuar con sesiones posteriores donde se
+                    profundice en modelamiento numérico, simulaciones y
+                    recomendaciones según tipo de roca y explotación.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=3191"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:53:11)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title"
+                    >Cierre de la sesión y disponibilidad para preguntas</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Despedida implícita con la intención de dejar la clase abierta a preguntas, repaso y aclaraciones técnicas que puedan surgir tras la reproducción del material práctico."
+                  >
+                    Despedida implícita con la intención de dejar la clase
+                    abierta a preguntas, repaso y aclaraciones técnicas que
+                    puedan surgir tras la reproducción del material práctico.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Oferta del instructor de apoyar a quienes necesiten ayuda adicional para procesar sus propios datos y elaborar informes geomecánicos."
+                  >
+                    Oferta del instructor de apoyar a quienes necesiten ayuda
+                    adicional para procesar sus propios datos y elaborar
+                    informes geomecánicos.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Confirmación de que el material presentado sirve como base para que los asistentes desarrollen capacidad en mapeo, interpretación y uso de software geomecánico."
+                  >
+                    Confirmación de que el material presentado sirve como base
+                    para que los asistentes desarrollen capacidad en mapeo,
+                    interpretación y uso de software geomecánico.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=3594"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(00:59:54)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title"
+                >Introducción a la roseta y concepto de estabilidad</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title"
+                    >Explicación inicial sobre la roseta y su propósito</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se presenta la roseta como herramienta para visualizar familias de fracturas y dirección de buzamiento en el mapeo."
+                  >
+                    Se presenta la roseta como herramienta para visualizar
+                    familias de fracturas y dirección de buzamiento en el mapeo.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="El instructor indica la necesidad de trazar una línea de dirección en la roseta desde una punta del arco hasta la otra para mayor precisión."
+                  >
+                    El instructor indica la necesidad de trazar una línea de
+                    dirección en la roseta desde una punta del arco hasta la
+                    otra para mayor precisión.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se enfatiza la observación de si la roseta indica condiciones a favor o en contra respecto al buzamiento de capas."
+                  >
+                    Se enfatiza la observación de si la roseta indica
+                    condiciones a favor o en contra respecto al buzamiento de
+                    capas.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=3610"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:00:10)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title"
+                    >Criterios para determinar estabilidad según ángulo</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se define que la estabilidad se evalúa comparando la orientación de la línea de dirección con las familias de fracturas y el buzamiento."
+                  >
+                    Se define que la estabilidad se evalúa comparando la
+                    orientación de la línea de dirección con las familias de
+                    fracturas y el buzamiento.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se menciona una regla empírica relacionada con el valor de 20 grados para clasificar la estabilidad del plano o estructura."
+                  >
+                    Se menciona una regla empírica relacionada con el valor de
+                    20 grados para clasificar la estabilidad del plano o
+                    estructura.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="El docente corrige su explicación indicando que se considera inestable cuando el ángulo es menor a 20 grados y estable cuando es mayor a 20 grados."
+                  >
+                    El docente corrige su explicación indicando que se considera
+                    inestable cuando el ángulo es menor a 20 grados y estable
+                    cuando es mayor a 20 grados.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=3662"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:01:02)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title"
+                    >Procedimiento para identificar si está a favor o en
+                    contra</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Para determinar favor o en contra se usa la línea de dirección: si la línea de dirección y la familia de fracturas están en el mismo lado, es a favor."
+                  >
+                    Para determinar favor o en contra se usa la línea de
+                    dirección: si la línea de dirección y la familia de
+                    fracturas están en el mismo lado, es a favor.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Si la línea de dirección y la familia de fracturas están en lados opuestos de la línea, se considera en contra."
+                  >
+                    Si la línea de dirección y la familia de fracturas están en
+                    lados opuestos de la línea, se considera en contra.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se aclara que familias situadas en el contorno del diagrama no se consideran como familias reales y se etiquetan como aleatorias."
+                  >
+                    Se aclara que familias situadas en el contorno del diagrama
+                    no se consideran como familias reales y se etiquetan como
+                    aleatorias.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=3817"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:03:37)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title"
+                >Uso de software para modelado, roseta y definición de
+                planos</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title"
+                    >Visualización 3D de la cuña y ajuste de parámetros</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se muestra la vista 3D de la cuña modelada y se visualizan colores y parámetros mecánicos aplicados."
+                  >
+                    Se muestra la vista 3D de la cuña modelada y se visualizan
+                    colores y parámetros mecánicos aplicados.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="El docente comenta las versiones de software usadas (por ejemplo, versiones antiguas vs penúltimas) y menciona que usa la versión 8.0 de algunos paquetes."
+                  >
+                    El docente comenta las versiones de software usadas (por
+                    ejemplo, versiones antiguas vs penúltimas) y menciona que
+                    usa la versión 8.0 de algunos paquetes.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se listan paquetes incluidos: Slope (Slide), Dips, GeoTech (spink geotecnia), Face, Angus, WISH, entre otros para análisis básicos."
+                  >
+                    Se listan paquetes incluidos: Slope (Slide), Dips, GeoTech
+                    (spink geotecnia), Face, Angus, WISH, entre otros para
+                    análisis básicos.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=3963"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:06:03)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title"
+                    >Importación y manejo de datos de mapeo</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se identifican dos puntos de mapeo iniciales (por ejemplo 68 y 295) y la recomendación mínima de tres datos para análisis robusto."
+                  >
+                    Se identifican dos puntos de mapeo iniciales (por ejemplo 68
+                    y 295) y la recomendación mínima de tres datos para análisis
+                    robusto.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se modifica la visualización de clases y colores en el software y se observan más puntos en la roseta."
+                  >
+                    Se modifica la visualización de clases y colores en el
+                    software y se observan más puntos en la roseta.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se introduce la conversión plano-vectorial y la creación de planos definidos manualmente dentro del software para simular fracturas."
+                  >
+                    Se introduce la conversión plano-vectorial y la creación de
+                    planos definidos manualmente dentro del software para
+                    simular fracturas.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=4075"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:07:55)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title"
+                    >Definición de planos y plantación de buzamientos</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se crea un plano
+                  referencial denominado plano uno y se establece una
+                  estructura resultante de la toma de datos."
+                  >
+                    Se crea un plano referencial denominado plano uno y se
+                    establece una estructura resultante de la toma de datos.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="El proceso para ingresar buzamientos: ejemplo ingreso de buzamiento de 50 grados y cómo se planta la dirección en la sección."
+                  >
+                    El proceso para ingresar buzamientos: ejemplo ingreso de
+                    buzamiento de 50 grados y cómo se planta la dirección en la
+                    sección.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se muestra cómo amarrar el mapeo con la dirección norte mediante rotación y la creación de una línea que representa la orientación real en planta."
+                  >
+                    Se muestra cómo amarrar el mapeo con la dirección norte
+                    mediante rotación y la creación de una línea que representa
+                    la orientación real en planta.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=4250"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:10:50)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title"
+                >Ejemplos prácticos de identificación de cuñas y escenarios de
+                riesgo</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title"
+                    >Análisis de polos, dirección general y generación de zonas
+                    de riesgo</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se determina un buzamiento general (por ejemplo dip 72 y direction 298) y se analiza su influencia en la generación de cuñas."
+                  >
+                    Se determina un buzamiento general (por ejemplo dip 72 y
+                    direction 298) y se analiza su influencia en la generación
+                    de cuñas.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se crea un escenario alternativo con buzamientos menores (por ejemplo 10 grados) y múltiples datos para simular más zonas de riesgo."
+                  >
+                    Se crea un escenario alternativo con buzamientos menores
+                    (por ejemplo 10 grados) y múltiples datos para simular más
+                    zonas de riesgo.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Al ingresar más planos se generan zonas donde se visualizan cuñas por cruce de estructuras, demostrando variabilidad del riesgo según datos."
+                  >
+                    Al ingresar más planos se generan zonas donde se visualizan
+                    cuñas por cruce de estructuras, demostrando variabilidad del
+                    riesgo según datos.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=4528"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:15:28)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title"
+                    >Interpretación de cuñas en campo y criterio de tres
+                    fracturas cerradas</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="El instructor explica cómo en campo la presencia de tres fracturas que cierran puede indicar la existencia de una cuña."
+                  >
+                    El instructor explica cómo en campo la presencia de tres
+                    fracturas que cierran puede indicar la existencia de una
+                    cuña.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Aclara que el ejemplo es modelado y que en campo se ha identificado de forma similar en labores reales."
+                  >
+                    Aclara que el ejemplo es modelado y que en campo se ha
+                    identificado de forma similar en labores reales.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se enfatiza que la lectura de la roseta puede sugerir zonas acuñadas y la necesidad de mapear más datos reales para confirmar."
+                  >
+                    Se enfatiza que la lectura de la roseta puede sugerir zonas
+                    acuñadas y la necesidad de mapear más datos reales para
+                    confirmar.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=4667"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:17:47)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title"
+                    >Uso de Dips y Language para proyectar y analizar
+                    cuñas</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se muestra cómo extraer datos de Dips y proyectarlos en otro software como Language (o 'LaNg' referido aquí) para análisis de cuñas."
+                  >
+                    Se muestra cómo extraer datos de Dips y proyectarlos en otro
+                    software como Language (o 'LaNg' referido aquí) para
+                    análisis de cuñas.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se indica que para iniciar en Sandwich 3.0 (u otro módulo) se requiere al menos una labor o sección para jalar una sección y generar cortes."
+                  >
+                    Se indica que para iniciar en Sandwich 3.0 (u otro módulo)
+                    se requiere al menos una labor o sección para jalar una
+                    sección y generar cortes.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se ejemplifica la creación de cortes de topografía y la posibilidad de importar DXF a AutoCAD para preparar la sección a analizar."
+                  >
+                    Se ejemplifica la creación de cortes de topografía y la
+                    posibilidad de importar DXF a AutoCAD para preparar la
+                    sección a analizar.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=4797"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:19:57)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title"
+                >Integración con AutoCAD y preparación de secciones para
+                análisis</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title"
+                    >Proceso para diseñar una labor, ajustar cota y guardar en
+                    DXF</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se explica la necesidad de usar AutoCAD como base para secciones mineras y geomecánicas, con nociones básicas requeridas para profesionales."
+                  >
+                    Se explica la necesidad de usar AutoCAD como base para
+                    secciones mineras y geomecánicas, con nociones básicas
+                    requeridas para profesionales.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Ejemplo práctico para dibujar polígonos de labor (por ejemplo una labor de 2.5 metros de ancho) y dejar la labor en cota cero antes de exportar."
+                  >
+                    Ejemplo práctico para dibujar polígonos de labor (por
+                    ejemplo una labor de 2.5 metros de ancho) y dejar la labor
+                    en cota cero antes de exportar.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se describe cómo guardar el archivo en formato DWG y luego exportarlo o guardarlo como DXF para importar a software de análisis."
+                  >
+                    Se describe cómo guardar el archivo en formato DWG y luego
+                    exportarlo o guardarlo como DXF para importar a software de
+                    análisis.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=5595"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:33:15)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title"
+                    >Importación del DXF al software de análisis y generación de
+                    la geometría de la labor</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se muestra el proceso de importar el DXF guardado en el software de análisis (por ejemplo Angus o Language) y verificar que la labor se encuentre en cota cero."
+                  >
+                    Se muestra el proceso de importar el DXF guardado en el
+                    software de análisis (por ejemplo Angus o Language) y
+                    verificar que la labor se encuentre en cota cero.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se verifica la representación de la labor en el software y se prepara para alimentarlo con las fracturas mapeadas."
+                  >
+                    Se verifica la representación de la labor en el software y
+                    se prepara para alimentarlo con las fracturas mapeadas.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se observa que la importación puede presentar problemas según la máquina, y se corrige guardando y reimportando correctamente."
+                  >
+                    Se observa que la importación puede presentar problemas
+                    según la máquina, y se corrige guardando y reimportando
+                    correctamente.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=5955"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:39:15)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title"
+                    >Alimentación de fracturas en el proyecto y visualización de
+                    polos importados</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se importan los datos de mapeo (por ejemplo pares de valores como 32 65 10 25 y 72 75 10 25) y se visualizan automáticamente en la sección."
+                  >
+                    Se importan los datos de mapeo (por ejemplo pares de valores
+                    como 32 65 10 25 y 72 75 10 25) y se visualizan
+                    automáticamente en la sección.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se revisan las orientaciones y propiedades generales de los planos importados para preparar análisis posteriores."
+                  >
+                    Se revisan las orientaciones y propiedades generales de los
+                    planos importados para preparar análisis posteriores.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se confirma que los datos aparecen correctamente y se procede a la combinación y evaluación de las estructuras."
+                  >
+                    Se confirma que los datos aparecen correctamente y se
+                    procede a la combinación y evaluación de las estructuras.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=6098"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:41:38)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title"
+                >Evaluación de cuñas, factores de seguridad y aplicación de
+                sostenimiento</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title"
+                    >Identificación de cuñas y cálculo del factor de seguridad
+                    en combinaciones</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Al abrir la cuña detectada, el software muestra el factor de estabilidad para esa cuña (por ejemplo valor 13, superior a 1.5)."
+                  >
+                    Al abrir la cuña detectada, el software muestra el factor de
+                    estabilidad para esa cuña (por ejemplo valor 13, superior a
+                    1.5).
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se revisan todas las combinaciones posibles y se determina cuáles generan cuñas inestables o estables según el factor de seguridad."
+                  >
+                    Se revisan todas las combinaciones posibles y se determina
+                    cuáles generan cuñas inestables o estables según el factor
+                    de seguridad.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Algunas combinaciones muestran bloques sueltos con factores de seguridad bajos y requieren medidas de intervención."
+                  >
+                    Algunas combinaciones muestran bloques sueltos con factores
+                    de seguridad bajos y requieren medidas de intervención.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=6183"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:43:03)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title"
+                    >Aplicación de sostenimiento (split sets, anclajes) y su
+                    efecto en estabilidad</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se modela el sostenimiento seleccionando propiedades como longitud, espaciado y sección transversal (por ejemplo longitud 1.5 m, espaciado 1.2 m, transversal 0.5 m)."
+                  >
+                    Se modela el sostenimiento seleccionando propiedades como
+                    longitud, espaciado y sección transversal (por ejemplo
+                    longitud 1.5 m, espaciado 1.2 m, transversal 0.5 m).
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Al agregar elementos de sostenimiento (split sets), el software recalcula y muestra aumento significativo en el factor de estabilidad."
+                  >
+                    Al agregar elementos de sostenimiento (split sets), el
+                    software recalcula y muestra aumento significativo en el
+                    factor de estabilidad.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se ejemplifica con incrementos de factor de seguridad que pasan de valores cercanos a cero a valores muy elevados tras la aplicación de sostenimiento adecuado."
+                  >
+                    Se ejemplifica con incrementos de factor de seguridad que
+                    pasan de valores cercanos a cero a valores muy elevados tras
+                    la aplicación de sostenimiento adecuado.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=6348"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:45:48)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title"
+                    >Opciones de soporte alternativo y cuantificación del
+                    efecto</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se analizan variantes de soporte como mayor longitud, diferente espaciamiento o uso de paneles/cloides con toneladas por pie para mejorar estabilidad."
+                  >
+                    Se analizan variantes de soporte como mayor longitud,
+                    diferente espaciamiento o uso de paneles/cloides con
+                    toneladas por pie para mejorar estabilidad.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se observa que al añadir soportes (por ejemplo paneles, madera o cables) el factor de estabilidad se incrementa drásticamente, a veces por órdenes de magnitud."
+                  >
+                    Se observa que al añadir soportes (por ejemplo paneles,
+                    madera o cables) el factor de estabilidad se incrementa
+                    drásticamente, a veces por órdenes de magnitud.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="El software proporciona cantidades, espaciamientos y recomendaciones según los datos introducidos y la planta de la labor."
+                  >
+                    El software proporciona cantidades, espaciamientos y
+                    recomendaciones según los datos introducidos y la planta de
+                    la labor.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=6615"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:50:15)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title"
+                >Recomendaciones sobre software, entrega de materiales y cierre
+                de la clase</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title"
+                    >Sugerencias sobre versiones de software y paquete a
+                    distribuir a alumnos</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="El instructor propone compartir los programas (Dips, Language, Slide, Angus, etc.) en versión portable o comprimida para prácticas, indicando tamaños aproximados."
+                  >
+                    El instructor propone compartir los programas (Dips,
+                    Language, Slide, Angus, etc.) en versión portable o
+                    comprimida para prácticas, indicando tamaños aproximados.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se señala que algunas versiones son antiguas pero suficientes para aprender, y que versiones más avanzadas (como RC2) ofrecen más comandos y capacidades."
+                  >
+                    Se señala que algunas versiones son antiguas pero
+                    suficientes para aprender, y que versiones más avanzadas
+                    (como RC2) ofrecen más comandos y capacidades.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se ofrece la posibilidad de enviar datasets y archivos de ejemplo por correo para que los alumnos practiquen y realicen ejercicios guiados."
+                  >
+                    Se ofrece la posibilidad de enviar datasets y archivos de
+                    ejemplo por correo para que los alumnos practiquen y
+                    realicen ejercicios guiados.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=6753"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:52:33)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title"
+                    >Entrega de materiales, informes modelo y propuesta de
+                    ejercicios prácticos</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se plantea enviar un esqueleto de informe geomecánico que incluya identificación, plano, propiedades, modelos tensionales y secciones para ayudar a la elaboración de trabajos."
+                  >
+                    Se plantea enviar un esqueleto de informe geomecánico que
+                    incluya identificación, plano, propiedades, modelos
+                    tensionales y secciones para ayudar a la elaboración de
+                    trabajos.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se acuerda realizar en la siguiente clase un ejercicio práctico de una hora para practicar Dips y Language con los archivos proporcionados."
+                  >
+                    Se acuerda realizar en la siguiente clase un ejercicio
+                    práctico de una hora para practicar Dips y Language con los
+                    archivos proporcionados.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se solicita a los alumnos que envíen un correo para recibir las carpetas comprimidas con los archivos y los insumos necesarios."
+                  >
+                    Se solicita a los alumnos que envíen un correo para recibir
+                    las carpetas comprimidas con los archivos y los insumos
+                    necesarios.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=6827"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:53:47)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title"
+                    >Clausura, dudas finales y propuesta de futuras
+                    sesiones</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="El docente ofrece realizar una sesión rápida sobre RC2 en la siguiente clase y abordar caracterización del macizo rocoso y comportamiento del terreno."
+                  >
+                    El docente ofrece realizar una sesión rápida sobre RC2 en la
+                    siguiente clase y abordar caracterización del macizo rocoso
+                    y comportamiento del terreno.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se responden preguntas finales sobre uso del software, instalación (se indica que algunos programas son portables y no requieren instalación) y se acuerda compartir material."
+                  >
+                    Se responden preguntas finales sobre uso del software,
+                    instalación (se indica que algunos programas son portables y
+                    no requieren instalación) y se acuerda compartir material.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se cierra con la proyección de un video sobre fotografía de estabilidad y la intención de mostrar ejemplos de informes previos para finalizar la clase (cierre cercano al final del material)."
+                  >
+                    Se cierra con la proyección de un video sobre fotografía de
+                    estabilidad y la intención de mostrar ejemplos de informes
+                    previos para finalizar la clase (cierre cercano al final del
+                    material).
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=6992"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(01:56:32)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title"
+                >Introducción y organización de materiales</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title"
+                    >Presentación del informe y tipos de roca, propuesta de
+                    siguiente clase práctica con software</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se menciona un informe y registros de golpes, señalando la importancia de identificar tipos de roca antes de la siguiente sesión práctica con software específico que el docente enviará."
+                  >
+                    Se menciona un informe y registros de golpes, señalando la
+                    importancia de identificar tipos de roca antes de la
+                    siguiente sesión práctica con software específico que el
+                    docente enviará.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="El docente propone trabajar con un software que facilitará análisis más técnicos, indicando que enviará los archivos y que la próxima clase será más técnica y práctica con doble clic en el programa."
+                  >
+                    El docente propone trabajar con un software que facilitará
+                    análisis más técnicos, indicando que enviará los archivos y
+                    que la próxima clase será más técnica y práctica con doble
+                    clic en el programa.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se consulta la conformidad de los asistentes respecto al cambio a una clase más técnica, y los alumnos expresan acuerdo general con la propuesta."
+                  >
+                    Se consulta la conformidad de los asistentes respecto al
+                    cambio a una clase más técnica, y los alumnos expresan
+                    acuerdo general con la propuesta.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7204"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:00:04)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title"
+                    >Organización de carpetas y apertura de archivos del
+                    proyecto</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="El docente explica la necesidad de mantener un orden de trabajo y recomienda crear una carpeta exclusiva para los archivos del informe y las secciones del proyecto."
+                  >
+                    El docente explica la necesidad de mantener un orden de
+                    trabajo y recomienda crear una carpeta exclusiva para los
+                    archivos del informe y las secciones del proyecto.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se demuestra el proceso de abrir y cargar un archivo de corte y cuña en el software, mostrando los datos guardados en la sesión previa."
+                  >
+                    Se demuestra el proceso de abrir y cargar un archivo de
+                    corte y cuña en el software, mostrando los datos guardados
+                    en la sesión previa.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se enfatiza la importancia de mantener una estructura de carpetas clara para facilitar la importación y análisis posterior de datos."
+                  >
+                    Se enfatiza la importancia de mantener una estructura de
+                    carpetas clara para facilitar la importación y análisis
+                    posterior de datos.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7291"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:01:31)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title"
+                    >Ejemplo práctico de carga de cuña e inspección visual
+                    inicial</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se importa una cuña de intersección y se visualizan los datos asociados; el docente confirma la aparición de la cuña número seis en la vista del modelo."
+                  >
+                    Se importa una cuña de intersección y se visualizan los
+                    datos asociados; el docente confirma la aparición de la cuña
+                    número seis en la vista del modelo.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se realiza una inspección visual para identificar la posible ubicación de caída de la cuña dentro de la labor, señalando zonas críticas en la corona de la excavación."
+                  >
+                    Se realiza una inspección visual para identificar la posible
+                    ubicación de caída de la cuña dentro de la labor, señalando
+                    zonas críticas en la corona de la excavación.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se anotan observaciones preliminares sobre condiciones como agua o panizo que podrían afectar la estabilidad y la necesidad de verificación."
+                  >
+                    Se anotan observaciones preliminares sobre condiciones como
+                    agua o panizo que podrían afectar la estabilidad y la
+                    necesidad de verificación.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7321"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:02:01)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title"
+                >Análisis de estabilidad de la cuña y medidas de refuerzo
+                propuestas</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title"
+                    >Evaluación del factor de estabilidad y localización del
+                    bloque peligroso</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se indica que la cuña identificada tiene un factor de estabilidad de 4,6, considerado estable en la evaluación inicial, aunque se reconoce la existencia de riesgos potenciales."
+                  >
+                    Se indica que la cuña identificada tiene un factor de
+                    estabilidad de 4,6, considerado estable en la evaluación
+                    inicial, aunque se reconoce la existencia de riesgos
+                    potenciales.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se determina que de las cuatro cuñas detectadas, una en la corona resulta la más peligrosa por su posición y necesidad de atención."
+                  >
+                    Se determina que de las cuatro cuñas detectadas, una en la
+                    corona resulta la más peligrosa por su posición y necesidad
+                    de atención.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se señala la posibilidad de fallas adicionales debido a agua o grietas, resaltando la importancia de medidas preventivas."
+                  >
+                    Se señala la posibilidad de fallas adicionales debido a agua
+                    o grietas, resaltando la importancia de medidas preventivas.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7356"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:02:36)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title"
+                    >Explicación del vacío resultante y la necesidad de reponer
+                    material en la corona</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se explica que la extracción de la cuña dejaría un vacío en la corona que requerirá reposición de material para evitar agravamiento de la inestabilidad."
+                  >
+                    Se explica que la extracción de la cuña dejaría un vacío en
+                    la corona que requerirá reposición de material para evitar
+                    agravamiento de la inestabilidad.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se describe la intervención necesaria desde el corte hacia la corona, indicando que se debe rellenar y consolidar esa zona para eliminar el vacío."
+                  >
+                    Se describe la intervención necesaria desde el corte hacia
+                    la corona, indicando que se debe rellenar y consolidar esa
+                    zona para eliminar el vacío.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se plantea la opción de realizar choqueteo (barrido o golpeo) y la colocación de pernos o elementos de anclaje para asegurar la zona intervenida."
+                  >
+                    Se plantea la opción de realizar choqueteo (barrido o
+                    golpeo) y la colocación de pernos o elementos de anclaje
+                    para asegurar la zona intervenida.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7386"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:03:06)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title"
+                    >Propuesta de sostenimiento mediante pernos helicoidales y
+                    espaciamiento</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Tras calcular un factor de estabilidad inicial, se propone reforzar la cuña con sostenimiento, empleando pernos helicoidales en configuración específica."
+                  >
+                    Tras calcular un factor de estabilidad inicial, se propone
+                    reforzar la cuña con sostenimiento, empleando pernos
+                    helicoidales en configuración específica.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se diseña un set de sostenimiento de siete por tres (7x3) equivalente a 2,1 metros según el docente, con pernos helicoidales para asegurar la cuña."
+                  >
+                    Se diseña un set de sostenimiento de siete por tres (7x3)
+                    equivalente a 2,1 metros según el docente, con pernos
+                    helicoidales para asegurar la cuña.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se elige un espaciamiento de 50 centímetros para coser la cuña, buscando incrementar la estabilidad de manera efectiva."
+                  >
+                    Se elige un espaciamiento de 50 centímetros para coser la
+                    cuña, buscando incrementar la estabilidad de manera
+                    efectiva.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7431"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:03:51)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title"
+                >Implementación del refuerzo y resultados del análisis
+                posterior</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title"
+                    >Configuración de los pernos, longitudes y orientación
+                    recomendada</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="El docente ajusta el set de pernos a parámetros prácticos, indicando la longitud aproximada en metros y la conversión desde pies a centímetros cuando aplica."
+                  >
+                    El docente ajusta el set de pernos a parámetros prácticos,
+                    indicando la longitud aproximada en metros y la conversión
+                    desde pies a centímetros cuando aplica.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se recomienda colocar pernos perpendiculares al estrato (astial) y, en algunos casos, considerar ángulos alternativos según la geometría."
+                  >
+                    Se recomienda colocar pernos perpendiculares al estrato
+                    (astial) y, en algunos casos, considerar ángulos
+                    alternativos según la geometría.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se discute la necesidad de cocer (coser) la cuña con el sostenimiento desde la corona hacia el corte para lograr continuidad y anclaje adecuado."
+                  >
+                    Se discute la necesidad de cocer (coser) la cuña con el
+                    sostenimiento desde la corona hacia el corte para lograr
+                    continuidad y anclaje adecuado.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7442"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:04:02)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title"
+                    >Cálculo del incremento del factor de estabilidad tras
+                    refuerzo</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Tras implementar el patrón de pernos con espaciamiento de 50 centímetros, el factor de estabilidad de la cuña aumenta significativamente hasta 13,29."
+                  >
+                    Tras implementar el patrón de pernos con espaciamiento de 50
+                    centímetros, el factor de estabilidad de la cuña aumenta
+                    significativamente hasta 13,29.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se concluye que con esta medida la cuña queda estable y que la probabilidad de caída a corto y mediano plazo disminuye notablemente."
+                  >
+                    Se concluye que con esta medida la cuña queda estable y que
+                    la probabilidad de caída a corto y mediano plazo disminuye
+                    notablemente.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se menciona que aun así pueden presentarse efectos futuros por agua o nuevas grietas, pero que la malla y el cosido brindan protección efectiva."
+                  >
+                    Se menciona que aun así pueden presentarse efectos futuros
+                    por agua o nuevas grietas, pero que la malla y el cosido
+                    brindan protección efectiva.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7523"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:05:23)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title"
+                    >Ajustes adicionales de espaciamiento y verificación de
+                    resultados</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se revisa el espaciamiento elegido inicialmente (un metro en algunos elementos) y se ajusta a metros y centímetros según la necesidad del diseño."
+                  >
+                    Se revisa el espaciamiento elegido inicialmente (un metro en
+                    algunos elementos) y se ajusta a metros y centímetros según
+                    la necesidad del diseño.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se agregan pernos adicionales y refuerzos en distintos frentes de la cuña para alcanzar factores de seguridad mayores a 10 en las zonas críticas."
+                  >
+                    Se agregan pernos adicionales y refuerzos en distintos
+                    frentes de la cuña para alcanzar factores de seguridad
+                    mayores a 10 en las zonas críticas.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se verifica en pantalla cómo los cambios afectan la estabilidad y se confirma que las zonas intervenidas alcanzan factores de seguridad superiores a los umbrales deseados."
+                  >
+                    Se verifica en pantalla cómo los cambios afectan la
+                    estabilidad y se confirma que las zonas intervenidas
+                    alcanzan factores de seguridad superiores a los umbrales
+                    deseados.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7551"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:05:51)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title"
+                >Métodos de análisis, convergencia y uso de instrumentos de
+                medida</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title"
+                    >Relación con el temario: métodos de análisis límite y
+                    factores de estabilidad</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="El docente recuerda que el contenido práctico se alinea con el temario del curso, que incluye métodos de análisis en límites numéricos y cálculo de factores de estabilidad."
+                  >
+                    El docente recuerda que el contenido práctico se alinea con
+                    el temario del curso, que incluye métodos de análisis en
+                    límites numéricos y cálculo de factores de estabilidad.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se propone que la siguiente sesión incluya caracterización de influencia y una hora práctica con software para complementar los métodos teóricos."
+                  >
+                    Se propone que la siguiente sesión incluya caracterización
+                    de influencia y una hora práctica con software para
+                    complementar los métodos teóricos.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Los alumnos muestran interés por dedicar tiempo a la práctica con el software como complemento del contenido teórico."
+                  >
+                    Los alumnos muestran interés por dedicar tiempo a la
+                    práctica con el software como complemento del contenido
+                    teórico.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7699"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:08:19)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title"
+                    >Concepto de convergencia y su importancia en labores
+                    mineras</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se define convergencia como la tendencia de una labor a cerrarse por la explotación y por movimientos asociados a fallas y retiro de mineral."
+                  >
+                    Se define convergencia como la tendencia de una labor a
+                    cerrarse por la explotación y por movimientos asociados a
+                    fallas y retiro de mineral.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se explica que la convergencia implica desplazamientos medibles en el tiempo que pueden indicar inestabilidades crecientes si no se controlan."
+                  >
+                    Se explica que la convergencia implica desplazamientos
+                    medibles en el tiempo que pueden indicar inestabilidades
+                    crecientes si no se controlan.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se resalta la necesidad de monitoreo continuo para detectar y mitigar procesos de convergencia antes de que afecten la seguridad."
+                  >
+                    Se resalta la necesidad de monitoreo continuo para detectar
+                    y mitigar procesos de convergencia antes de que afecten la
+                    seguridad.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7725"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:08:45)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title"
+                    >Uso de extensómetros e importación de datos para
+                    monitoreo</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se menciona el extensómetro como instrumento que permite medir convergencia y movimientos mediante una base de datos asociada al equipo."
+                  >
+                    Se menciona el extensómetro como instrumento que permite
+                    medir convergencia y movimientos mediante una base de datos
+                    asociada al equipo.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="El docente intenta importar datos de ejemplo al software para demostrar el flujo de trabajo de monitoreo, aunque decide crear un ejemplo desde cero para la demostración."
+                  >
+                    El docente intenta importar datos de ejemplo al software
+                    para demostrar el flujo de trabajo de monitoreo, aunque
+                    decide crear un ejemplo desde cero para la demostración.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se indica que se importan secciones y perfiles topográficos al software, y que se pueden construir análisis propios similares a los realizados con dips y otros programas."
+                  >
+                    Se indica que se importan secciones y perfiles topográficos
+                    al software, y que se pueden construir análisis propios
+                    similares a los realizados con dips y otros programas.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7775"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:09:35)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="19">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">19</span>
+              <span class="section-title"
+                >Materiales adicionales, coordinación y cierre de la
+                sesión</span
+              >
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.1</span>
+                  <span class="subsection-title"
+                    >Envío de PDF y materiales de referencia a los alumnos</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="El docente anuncia un PDF sobre factores de debilidad que considera muy útil para los estudiantes y se compromete a compartirlo."
+                  >
+                    El docente anuncia un PDF sobre factores de debilidad que
+                    considera muy útil para los estudiantes y se compromete a
+                    compartirlo.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="La monitora solicita que los materiales se envíen por WhatsApp y confirma la recepción del software y documentos cuando llegan."
+                  >
+                    La monitora solicita que los materiales se envíen por
+                    WhatsApp y confirma la recepción del software y documentos
+                    cuando llegan.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se acuerda que la monitora distribuirá el PDF y el software entre los alumnos para su consulta y práctica posterior."
+                  >
+                    Se acuerda que la monitora distribuirá el PDF y el software
+                    entre los alumnos para su consulta y práctica posterior.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7876"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:11:16)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.2</span>
+                  <span class="subsection-title"
+                    >Coordinación para próximas sesiones y entrega de carpetas
+                    de trabajo</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="Se coordina el envío de carpetas del software Roxanne y otros archivos necesarios para las prácticas, con comunicación entre el docente, la monitora y el técnico."
+                  >
+                    Se coordina el envío de carpetas del software Roxanne y
+                    otros archivos necesarios para las prácticas, con
+                    comunicación entre el docente, la monitora y el técnico.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="El docente y la monitora acuerdan comunicarse con administración para fijar la fecha de la próxima clase práctica según disponibilidad."
+                  >
+                    El docente y la monitora acuerdan comunicarse con
+                    administración para fijar la fecha de la próxima clase
+                    práctica según disponibilidad.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se confirma que el docente puede ausentarse en la fecha prevista y se plantea la posibilidad de reagendar la clase al domingo si fuera necesario."
+                  >
+                    Se confirma que el docente puede ausentarse en la fecha
+                    prevista y se plantea la posibilidad de reagendar la clase
+                    al domingo si fuera necesario.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=7950"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:12:30)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.3</span>
+                  <span class="subsection-title"
+                    >Cierre de la clase, agradecimientos y anuncios
+                    finales</span
+                  >
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div
+                    class="content-text"
+                    data-original-text="El docente agradece la participación y expresa que las futuras clases serán más técnicas, reiterando el envío de materiales y el acompañamiento por parte de la monitora."
+                  >
+                    El docente agradece la participación y expresa que las
+                    futuras clases serán más técnicas, reiterando el envío de
+                    materiales y el acompañamiento por parte de la monitora.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="La monitora comunica que compartirá el enlace de asistencia y los canales de consulta para dudas sobre los diplomados o aspectos administrativos."
+                  >
+                    La monitora comunica que compartirá el enlace de asistencia
+                    y los canales de consulta para dudas sobre los diplomados o
+                    aspectos administrativos.
+                  </div>
+                  <div
+                    class="content-text"
+                    data-original-text="Se da por concluida la sesión con agradecimientos y despedidas, indicando que se enviarán los enlaces y documentos de soporte a los participantes."
+                  >
+                    Se da por concluida la sesión con agradecimientos y
+                    despedidas, indicando que se enviarán los enlaces y
+                    documentos de soporte a los participantes.
+                  </div>
+                  <a
+                    href="https://www.youtube.com/watch?v=fkxytH7A0xg&start=8047"
+                    class="youtube-link"
+                    target="_blank"
+                  >
+                    Ver en YouTube <span class="timestamp">(02:14:07)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img
+          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png"
+          alt="EDUMIN Logo"
+          class="footer-logo"
+        />
+      </a>
+      <p class="footer-text">
+        <b
+          >Contenido desarrollado por EDUMIN - Centro de Capacitación
+          Especializado en Minería, Industria y Negocios</b
+        ><br />
+        <i>Material exclusivo para estudiantes de EDUMIN</i><br />
+        <a
+          href="https://www.edumin.pe/"
+          target="_blank"
+          style="color: var(--color-principal); text-decoration: none"
+          >https://www.edumin.pe/</a
+        >
+      </p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO =
+        "GEOMECÁNICA SUBTERRÁNEA Y SUPERFICIAL".toUpperCase();
+      const TITULO_CLASE =
+        "CLASE 17: DISEÑO GEOTÉCNICO DE BANCOS Y TALUDES EN MINERÍA SUPERFICIAL - 2DA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(
+          ".search-actions .clear-search"
+        );
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(
+          ".content-text, .section-title, .subsection-title"
+        );
+        let found = false;
+        let firstMatchElement = null;
+
+        document
+          .querySelectorAll(".section.active")
+          .forEach((el) => el.classList.remove("active"));
+        document
+          .querySelectorAll(".subsection.active")
+          .forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML =
+            element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText =
+            element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(
+              searchRegex,
+              `<span class="highlight">$1</span>`
+            );
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", function () {
+          const clearBtn = document.querySelector(
+            ".search-actions .clear-search"
+          );
+          clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+          debouncedSearch();
+        });
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            clearTimeout(this._timeoutId);
+            searchContent();
+          }
+        });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

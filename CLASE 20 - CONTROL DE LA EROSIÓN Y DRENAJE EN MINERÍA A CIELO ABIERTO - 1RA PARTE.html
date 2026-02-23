@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción y apertura de la clase</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Presentación inicial del diplomado y del profesor, indicaciones para consultas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se da la bienvenida a los participantes y se solicita ponerse en disposición para la sesión, indicando cómo realizar preguntas mediante levantar la mano o el chat.</div>
+                  <div class="content-text">El monitor recuerda la presencia del profesor Mauricio y ofrece apoyo para dudas o intervenciones durante la sesión.</div>
+                  <div class="content-text">Se anuncia el inicio formal de la clase número 20 del diplomado sobre mecánica de suelos y minería subterránea y superficial.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=177" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:02:57)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Repaso del tema anterior y objetivo de la sesión actual</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor comenta que en la sesión anterior se presentó un video sobre monitoreo geotécnico y la prueba de convergencia, y que hoy se ampliará ese tema para introducir métodos de control y mantenimiento.</div>
+                  <div class="content-text">Se explica la intención de enseñar cómo elaborar un informe de pruebas de convergencia, alineado con modelos o formatos que requiera la empresa.</div>
+                  <div class="content-text">Se anuncia la revisión de modelos, hojas Excel y cómo integrar datos de instrumentación en los lineamientos de informe.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=196" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:03:16)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Organización temporal del monitoreo y cronograma mostrado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se muestran fechas de inicio y monitoreos intermedios, ejemplificadas con mediciones entre julio y octubre, indicando periodicidad de registros.</div>
+                  <div class="content-text">Se comenta que el video anterior muestra cómo colocar datos en la hoja de cálculo y que hoy se repasará y completará ese procedimiento.</div>
+                  <div class="content-text">Se establece el objetivo de comprender la toma de datos, análisis y la determinación de estados críticos o tolerables de una labor.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=379" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:06:19)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Definición y fundamentos de convergencia en excavaciones</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Concepto de convergencia y causa de desplazamientos convergentes en excavaciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La convergencia se define como la tendencia de una excavación a cerrarse por efecto de las presiones circundantes y el reequilibrio tensional del macizo rocoso.</div>
+                  <div class="content-text">Se explica que las excavaciones generan un desequilibrio tensional que impulsa el terreno a recuperar estabilidad mediante desplazamientos medibles.</div>
+                  <div class="content-text">Se enfatiza que estos desplazamientos deben controlarse sistemáticamente mediante monitoreo y medidas de sostenimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=432" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:07:12)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Ejemplo de modelamiento y comportamiento temporal de galerías</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se presenta un modelamiento en software que ilustra cómo una galería o tajeo puede cerrar y deformarse con el tiempo, afectando accesibilidad y sostenimiento.</div>
+                  <div class="content-text">Se describe que la presión es mayor cerca del talón y que, a lo largo de meses o años, la sección de la labor puede reducirse significativamente.</div>
+                  <div class="content-text">Se señala que en casos críticos se deben considerar retiro, redoblado o modificación de accesos; en casos tolerables se continúa con vigilancia.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=521" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:08:41)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Objetivos del monitoreo de convergencia y decisiones basadas en datos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El objetivo principal es establecer mediciones para evaluar comportamiento de construcciones civiles y mineras y predecir deformaciones.</div>
+                  <div class="content-text">El monitoreo permite determinar la efectividad de medidas de control, identificar factores influyentes como aguas y métodos de excavación, y cuantificar impacto de accesos y sostenimientos.</div>
+                  <div class="content-text">Con los datos se emiten recomendaciones sobre continuidad de la operación, reforzamiento o cambios en diseño de accesos.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=885" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:14:45)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Instrumentación, puntos de montaje y procedimiento de lectura</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Descripción del extensómetro digital y su uso en excavaciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El extensómetro digital mide pequeños cambios de distancia entre dos puntos opuestos en paredes o techos de excavaciones y túneles, con lectura electrónica en panel LCD.</div>
+                  <div class="content-text">Puede emplearse también para supervisar deformaciones en estructuras y movimientos de superficie inestables.</div>
+                  <div class="content-text">El instrumento entrega lecturas digitales y señales luminosas (verde/rojo) que facilitan ubicar el punto exacto de tensión.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=924" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:15:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Recomendaciones para anclajes y ubicación de puntos de convergencia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los anclajes deben agrupar un paquete del macizo rocoso periférico; se recomienda longitud de 40 cm y barra de 3/4 pulgadas con argolla de acero inoxidable de alta resistencia.</div>
+                  <div class="content-text">La argolla debe instalarse en sentido horizontal y los anclajes deben protegerse contra golpes y corrosión para evitar deterioro de puntos de monitoreo.</div>
+                  <div class="content-text">Se aconseja colocar anclajes en zona libre del sostenimiento (cajas) para reflejar mejor el comportamiento real del macizo, evitando fijarlos a objetos móviles.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=979" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:16:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Procedimiento operativo, calibración y prelectura del instrumento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Antes de medir, anotar número de serie del instrumento, verificar sistema de lectura, y asegurar calibración vigente con lectura de cero estable.</div>
+                  <div class="content-text">Encender el equipo, ajustar el indicador a cero mediante el botón si la manija no muestra exactamente cero, y confirmar temperatura estable en labores subterráneas.</div>
+                  <div class="content-text">Realizar prueba de estabilidad cero periódica para detectar necesidad de mantenimiento o recalibración por cambios graduales en lecturas.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=1155" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:19:15)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Técnica de toma de lecturas con extensómetro y consideraciones prácticas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Técnica de tensión de la cinta, luces indicadoras y cómo asegurar lectura precisa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Enganchar la cinta en la argolla frontal y el instrumento en la argolla opuesta, usar manija y bobina para quitar holgura y ajustar tensión hasta encender luz verde.</div>
+                  <div class="content-text">Proceder en incrementos pequeños hasta que solo la luz verde esté encendida; si la luz roja se prende es señal de sobretensión y hay que aflojar.</div>
+                  <div class="content-text">Para lecturas largas (≥15 metros) controlar agitación de la cinta que podría adelantar la luz roja y proceder con más cuidado para lograr la lectura correcta.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=1256" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:20:56)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Método de lectura digital, suma de distancias y control de temperatura</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La lectura total se compone de la suma de distancias a lo largo de la cinta indicada por el agujero perforado usado; el indicador digital registra el valor final.</div>
+                  <div class="content-text">Variaciones de temperatura afectan la longitud nominal del instrumento; se debe mantener condiciones constantes y registrar lecturas de cero al inicio de cada jornada.</div>
+                  <div class="content-text">Repetir lecturas dos o más veces para mayor precisión y verificar que pernos y argollas permanezcan firmes e inmóviles para evitar falsos desplazamientos.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=1409" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:23:29)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Mantenimiento del instrumento y procedimientos de almacenamiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Mantener la cinta y el equipo limpios, evitar arrastrar la cinta por el suelo y enrollarla adecuadamente para protegerla del daño.</div>
+                  <div class="content-text">Guardar el indicador semi contraído, entre 3 y 5 mm, nunca completamente cerrado; retirar baterías según recomendaciones y disponer de baterías de repuesto recargables.</div>
+                  <div class="content-text">Enviar el instrumento al proveedor al menos una vez al año para servicio de calibración y obtener la constancia correspondiente cuando se requiera por normativa.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=1862" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:31:02)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Registro de datos, análisis en Excel y modelamiento para interpretación</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Registro de puntos, estructura de hojas y organización de datos en Excel</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Registrar secciones, nivel de labor, estación y los puntos de referencia (puntos 1, 2, 3 o A, B, C) según la cantidad de puntos medidos en la sección.</div>
+                  <div class="content-text">Incluir fechas de inicio de la labor, fecha del primer monitoreo y fechas subsecuentes, calculando días acumulados entre mediciones para análisis temporal.</div>
+                  <div class="content-text">Se ejemplifica con un caso donde solo se tomaron puntos A y B y se muestran resultados por fecha, resaltando cuándo una medición indica estado crítico.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=1584" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:26:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Interpretación automática en hojas de cálculo y determinación de estados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Al alimentar el Excel con lecturas digitales y medidas de cinta, el archivo clasifica automáticamente si un punto es tolerable, crítico o muy crítico según velocidad y magnitud del movimiento.</div>
+                  <div class="content-text">Los puntos evaluados se comparan con umbrales predefinidos en la hoja para emitir alertas de criticidad y recomendar acciones como redoblado, retiro o continuidad de labores.</div>
+                  <div class="content-text">Se menciona que el profesor compartirá el archivo Excel usado como ejemplo para que los asistentes lo empleen en sus análisis.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=1703" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:28:23)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Uso de modelamiento numérico para establecer deformaciones máximas y recomendaciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se emplean modelos de elementos finitos o simulaciones geomecánicas para predecir estabilidad y deformaciones máximas esperadas en excavaciones.</div>
+                  <div class="content-text">Estos modelamientos fundamentan las recomendaciones de sostenimiento, sistemas de soporte y criterios previos de estabilidad antes de realizar obras o intervenciones.</div>
+                  <div class="content-text">Los cuadros y resultados del modelamiento sirven como base para interpretar mediciones y emitir recomendaciones técnicas en los informes.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=1811" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:30:11)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Demostración práctica de instalación de anclajes y toma de medición en video</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Preparación del anclaje, mezcla de resina y colocación del perno de argolla</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En el video se muestra el procedimiento de perforación del hueco, mezcla de resina o mortero y la introducción del anclaje con argolla soldada para fijación del extensómetro.</div>
+                  <div class="content-text">Se destaca la importancia de asegurar y proteger la argolla y evitar zonas que puedan afectar la integridad del punto de monitoreo.</div>
+                  <div class="content-text">Tras la colocación, se espera el fraguado de la resina para garantizar que el anclaje quede fijo y estable antes de tomar lecturas.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=2038" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:33:58)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Aseguramiento, verificación de montaje y control de seguridad durante la instalación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se presentan medidas de seguridad y verificación del montaje antes de proceder a la medición, asegurando que los elementos estén firmes y no presenten juego.</div>
+                  <div class="content-text">Se muestra cómo se protege la argolla y el punto de montaje del anclaje contra golpes y contaminación para preservar la validez de futuras lecturas.</div>
+                  <div class="content-text">Se indica esperar el endurecimiento total del material de fijación antes de someter el anclaje a tensiones de medición.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=2409" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:40:09)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Ejecución de la medición con el extensómetro digital y lectura de valores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En la práctica se engancha la cinta en los aros seleccionados, se ajusta la tensión con la manija hasta obtener la luz verde y se registra la lectura digital mostrada en milímetros.</div>
+                  <div class="content-text">Se toman como ejemplo lecturas digitales mostradas en pantalla (por ejemplo 46.08) y distancias medidas con el flexómetro o regla para complementar los datos.</div>
+                  <div class="content-text">Se captura evidencia fotográfica y se prepara la información para trasladarla al Excel en oficina, cerrando el ciclo de medición y registro.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=3000" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:50:00)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Cierre, envío de materiales y pausa para receso</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Consolidación de lo aprendido, entrega de materiales y próximas acciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor indica que compartirá el Excel utilizado para que los asistentes lo empleen en sus oficinas y continuará con el detalle de interpretación en la siguiente clase.</div>
+                  <div class="content-text">Se repasa que se mostró el procedimiento de colocación de anclajes, la toma de lecturas digitales y la forma de compilar datos para análisis posteriores.</div>
+                  <div class="content-text">Se invita a los participantes a revisar el material enviado y preparar dudas para la próxima sesión donde se trabajará el informe y el análisis de monitoreo.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=3529" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:58:49)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Anuncio de receso y conclusión temporal de la sesión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se anuncia un receso de 15 minutos antes de continuar con datos de monitoreo e instrucciones para el informe, indicando la pausa oficial de la clase.</div>
+                  <div class="content-text">El monitor confirma la duración del break y la reanudación programada de la sesión para continuar con el tema.</div>
+                  <div class="content-text">Se da por concluida la parte práctica vista en esta sesión con indicación de seguimiento en la próxima clase.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=3598" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:59:58)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Introducción y reanudación de la clase</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Presentación de la segunda parte de la clase y cambio de pantalla</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se indica el reinicio de la segunda parte de la clase tras un break de quince minutos y se prepara la copia de pantalla por parte del expositor.</div>
+                  <div class="content-text">El expositor anuncia que revisará su último conjunto de datos correspondiente a la galería 110 oeste como caso de estudio práctico.</div>
+                  <div class="content-text">Se confirma la correcta visualización de la pantalla por parte del moderador académico antes de comenzar la exposición.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=4521" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:15:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Identificación de la galería y nivel investigado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se presenta la galería 110 oeste ubicada en el nivel 2000, mostrando capas y rellenos mensuales hasta octubre en la topografía representada.</div>
+                  <div class="content-text">Se describe la simbología de la maqueta o plano, indicando zonas rellenadas en azul y la estratificación por meses.</div>
+                  <div class="content-text">Se localizan referencias numéricas en el plano como el nivel 2050 y otros identificadores para orientar el análisis geotécnico.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=4669" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:17:49)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Objetivo del monitoreo y alcance del informe</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se explica que el objetivo principal del monitoreo de convergencia es controlar y evaluar la estabilidad de excavaciones subterráneas midiendo desplazamientos relativos entre paredes, techo y piso.</div>
+                  <div class="content-text">Se plantea que el informe busca presentar los monitoreos realizados en la galería 110 oeste a nivel 2000 y sintetizar resultados y recomendaciones.</div>
+                  <div class="content-text">Se aclara que la medición de convergencia sirve como herramienta para identificar posibles inestabilidades y validar cálculos de proyecto para la toma de decisiones.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5354" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:29:14)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Localización de puntos de convergencia y toma de datos en la galería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Ubicación y descripción de los puntos topográficos y chimenea 325</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se indica que el primer punto tomado fue la estación topográfica m8, y se relaciona con la chimenea 325 y el plano 110 para ubicar convergencias.</div>
+                  <div class="content-text">Se muestran en el plano puntos como m8, m15, m17 y otros, y su relación espacial entre chimenea y estocada para analizar movimientos.</div>
+                  <div class="content-text">Se establece que la convergencia se observa desde cierto tramo entre chimenea 325 y la estocada, con referencia a niveles 1950 y 2000.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=4701" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:18:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Observaciones sobre el estado físico del sostenimiento y el relleno</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se describe que el relleno no es roca maciza sino un material de sostenimiento que está siendo consumido y no evita la deformación ni la apertura del techo.</div>
+                  <div class="content-text">Se evidencian cortes y aperturas en piso y techo, cuadros de madera partidos y espacios abiertos que indican pérdida de integridad estructural.</div>
+                  <div class="content-text">Se reporta presencia de fracturas y gasto del sostenimiento en proximidad de los puntos medidos, sugerente de condición inestable.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=4776" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:19:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Registro de puntos de convergencia y variaciones medidas por instrumentos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se registraron varios puntos de convergencia (uno, dos, tres, cuatro, cinco) y se procesaron lecturas mediante un archivo Excel calibrado para evaluar tolerancia.</div>
+                  <div class="content-text">El extensómetro muestra variaciones pequeñas y mantenidas, mientras que el sensor digital presenta fluctuaciones más notables en algunos momentos.</div>
+                  <div class="content-text">Los puntos evaluados fueron clasificados con estados como tolerable, no tolerable, crítico y muy crítico según las fórmulas y parámetros alimentados en la hoja de cálculo.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5098" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:24:58)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Análisis de series temporales y clasificación del riesgo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Comportamiento de lecturas en el extensómetro y digital</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El extensómetro evidenció que las variaciones no son muy pronunciadas, con descensos menores en los últimos registros.</div>
+                  <div class="content-text">El instrumento digital presentó variaciones de varios puntos, incluyendo descensos y posteriores aumentos que sugieren apertura y cierre alternante de la estructura.</div>
+                  <div class="content-text">Se resaltan cambios puntuales en la secuencia de lecturas que llevaron a identificar comportamientos críticos en ciertos puntos medidos.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5113" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:25:13)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Evaluación de criticidad por punto y resultado del esómetro</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se menciona que algunos puntos resultaron críticos o muy críticos según el procesamiento automatizado de datos por la hoja de cálculo.</div>
+                  <div class="content-text">El esómetro arrojó valores como 1.375 y otras magnitudes indicativas de comportamiento, con una disminución en la última toma.</div>
+                  <div class="content-text">La clasificación final considera niveles de riesgo para cada punto, con énfasis en los puntos uno y cuatro como los más preocupantes.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5240" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:27:20)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Procedimiento de reporte y comunicación a gerencia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ante una condición calificada como muy crítica, se recomienda enviar el informe inmediatamente a gerencia con la opinión técnica correspondiente.</div>
+                  <div class="content-text">Se propone iniciar operaciones de recuperación, relleno y apoyo de pilares de manera urgente para eliminar la condición de convergencia peligrosa.</div>
+                  <div class="content-text">El informe debe contener los monitoreos, evidencia fotográfica, descripción de anclajes y propuestas de soluciones para operación y seguridad.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5297" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:28:17)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Recomendaciones operativas y medidas de mitigación en la galería</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Identificación de zonas críticas dentro de la galería</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La concentración de esfuerzos emergentes se identificó principalmente en los puntos uno y cuatro de la galería 110, por presentar condición muy crítica.</div>
+                  <div class="content-text">Se observa deformación en astial y piso con puentes menores a cinco metros que favorecen la pérdida de estabilidad y la formación de deformaciones locales.</div>
+                  <div class="content-text">Estas zonas requieren atención prioritaria para evitar progresión del daño y potencial colapso de los sectores afectados.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5504" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:31:44)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Contenido del informe final y acciones asociadas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El siguiente informe tiene la finalidad de dar a conocer los monitoreos y justificar la necesidad de intervención, incluyendo datos procesados y clasificación de criticidad.</div>
+                  <div class="content-text">Debe incluir recomendaciones operativas, descripción de trabajos mínimos (recuperar pilares, rellenar, colocar soleras) y la propuesta de plan de recuperación.</div>
+                  <div class="content-text">Se adjunta evidencia fotográfica del estado actual, anclajes colocados y medidas digitales tomadas para soporte del dictamen técnico.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5331" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:28:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Recomendaciones inmediatas de obra y refuerzo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se recomienda programar colocación de soleras en la base de los cuadros para evitar que el piso se jale y asegurar la labor mientras se recupera el pilar.</div>
+                  <div class="content-text">Recomiendan recuperación de puentes y tajeos según evaluación geomecánica, realizando trabajos de soporte y estabilización local.</div>
+                  <div class="content-text">Al terminar trabajos, se sugiere realizar relleno del tajo y recuperar los materiales mineros y cajas, con procedimiento de retirada controlada.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5559" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:32:39)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Conceptos generales sobre erosión del suelo y factores influyentes</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Definición y tipos generales de erosión del suelo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La erosión del suelo se define como el desgaste por agentes geológicos externos como agua, viento, hielo y gravedad que transportan y separan materiales.</div>
+                  <div class="content-text">Se distinguen dos grandes tipos de erosión: natural (hídrica, eólica, por gravedad, animal) y antrópica (causada por actividades humanas como minería o deforestación).</div>
+                  <div class="content-text">La erosión depende de energías como la solar y la gravedad y puede implicar transporte de materiales hacia áreas bajas donde se acumulan.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5719" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:35:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Factores que favorecen la degradación y pérdida de vegetación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El clima, la aridez, precipitaciones torrenciales y el relieve con pendientes pronunciadas favorecen procesos erosivos sobre suelos sin vegetación protectora.</div>
+                  <div class="content-text">La ausencia de cubierta vegetal incrementa la exposición del suelo al impacto de gotas de lluvia y escorrentía, debilitando la estructura del perfil superficial.</div>
+                  <div class="content-text">La naturaleza del terreno y la permeabilidad influyen en la susceptibilidad a la erosión; suelos de baja cohesión y poco contenido orgánico son más vulnerables.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5833" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:37:13)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Procesos de erosión hídrica y manifestaciones en el terreno</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La erosión hídrica incluye el arrastre por lluvia, escorrentía, torrentes y ríos que disgregan y transportan partículas desde áreas desnudas.</div>
+                  <div class="content-text">Se describen fenómenos como laminaridad (pérdida uniforme de capas superficiales), salpicadura por impacto de gotas y formación de surcos por concentración de flujos.</div>
+                  <div class="content-text">Las cárcavas y barrancos son surcos de mayor tamaño que progresan en profundidad y anchura, ocasionando pérdida masiva de suelo y alteración del perfil del terreno.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=5911" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:38:31)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Tipos específicos de erosión, índices de vulnerabilidad y factores antrópicos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Erosión eólica y condiciones que la favorecen</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La erosión eólica ocurre en regiones áridas y semiáridas donde el viento arranca y eleva partículas finas, dejando fragmentos más gruesos.</div>
+                  <div class="content-text">Procesos asociados: deflación (arranque y elevación de partículas) y abrasión (desgaste por partículas en suspensión contra obstáculos).</div>
+                  <div class="content-text">Circunstancias agravantes: suelos secos, textura fina, superficies planas extensas, vegetación escasa y vientos fuertes en superficie.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=6653" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:50:53)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Erosión antrópica por actividades humanas y ejemplos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La erosión antrópica resulta del desgaste superficial causado por deforestación, cultivos abusivos, sobrepastoreo, apertura de carreteras y minería.</div>
+                  <div class="content-text">Se consideran prácticas como tala para venta de madera, minería ilegal o legal y expansión urbana que eliminan la protección vegetal del suelo.</div>
+                  <div class="content-text">Estas actividades aumentan la vulnerabilidad al arrastre por agua y viento, promoviendo pérdida de fertilidad y degradación del paisaje productivo.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=6756" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:52:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Índices de vulnerabilidad y parámetros de erosión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los índices de vulnerabilidad agrupan factores como clima, pendiente, estructura geológica, composición de suelos y usos humanos para evaluar riesgo de erosión.</div>
+                  <div class="content-text">Parámetros técnicos mencionados incluyen índice de erosión pluvial, índice de aridez e índice de agresividad climática que miden energía de lluvia, aridez y precipitación concentrada.</div>
+                  <div class="content-text">Un mayor riesgo de erosión se asocia a precipitaciones esporádicas y torrenciales, pendientes superiores al 15% y suelos con poca cubierta vegetal.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7001" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:56:41)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.4</span>
+                  <span class="subsection-title">Evaluación y mapas de riesgo de erosión para toma de medidas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El estudio de erosión y vulnerabilidad es esencial para elaborar mapas de riesgo que identifiquen zonas más susceptibles y permitan planificar medidas de mitigación.</div>
+                  <div class="content-text">La capacidad erosiva del geológico predominante depende del clima y se cuantifica mediante los índices mencionados para orientar acciones de conservación.</div>
+                  <div class="content-text">La identificación de áreas prioritarias facilita la implementación de medidas como recuperación de cobertura vegetal, obras de contención y manejo sostenible del suelo.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7020" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:57:00)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Cierre de la exposición y continuidad de la clase</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Resumen final y cierre de la evaluación de erosión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se concluye la evaluación de erosión destacando la dependencia del tipo de suelo, pendiente y cubierta vegetal en la susceptibilidad a ser erosionados y movilizados.</div>
+                  <div class="content-text">Se fija el corte de la exposición en este punto, preparando la continuidad en futuras sesiones o el abordaje de medidas de mitigación y evaluación detallada.</div>
+                  <div class="content-text">Se remarcan los conceptos clave explicados durante la clase para su aplicación tanto en monitoreo subterráneo como en gestión de cuencas y manejo del suelo.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7198" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:59:58)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Coordinación y confirmación de fechas para actividades académicas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Consulta inicial sobre la coordinación de días y preferencia por una fecha concreta</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se plantea la posibilidad de coordinar los días de actividad académica y se pregunta si puede realizarse en ese momento mediante la plataforma o grupo correspondiente.</div>
+                  <div class="content-text">El Monitor Académico informa que ya se realizó una encuesta previa y que existe una fecha propuesta acordada por varios alumnos.</div>
+                  <div class="content-text">Se menciona la fecha propuesta como referencia para la programación y comunicación entre participantes.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7208" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:08)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Discusión sobre alternativas de fechas y razones para modificar la programación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se comenta que el 31 de octubre está apretado para algunos participantes y que varios estarán ocupados en esa fecha, por lo que se consideran otras opciones.</div>
+                  <div class="content-text">Se propone mover actividades a miércoles 5 de noviembre como alternativa principal por disponibilidad.</div>
+                  <div class="content-text">Se evalúa también la alternativa de realizar sesiones el 29 y 30 de octubre para cerrar antes de la fecha propuesta, considerando la asistencia y la logística.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7224" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:24)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Consulta a los colegas y decisión colectiva para elegir la fecha final</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El docente solicita la opinión de los colegas y alumnos sobre mantener una sola fecha el 5 de noviembre o realizar sesiones adicionales el 29 y 30 de octubre.</div>
+                  <div class="content-text">Se solicita a los presentes que indiquen en qué fechas están disponibles para cerrar la programación de forma participativa.</div>
+                  <div class="content-text">El Monitor Académico comunica que, según lo indicado por otros alumnos y la encuesta, lo más viable es dejar la sesión el miércoles 5 de noviembre.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7264" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:01:04)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.4</span>
+                  <span class="subsection-title">Confirmación final y gestión de materiales previos a la sesión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El grupo confirma cerrar la actividad para el 5 de noviembre y acuerda proceder con esa fecha.</div>
+                  <div class="content-text">Se acuerda que el docente enviará las presentaciones necesarias para la sesión y el Monitor solicitará el correo para recibir el material por comunicación privada.</div>
+                  <div class="content-text">Se advierte que la sesión continuaría con los contenidos previstos y que se gestionará la asistencia mediante un enlace que será compartido posteriormente.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7329" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:02:09)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Presentación de conceptos y métodos para la evaluación de la erosión del suelo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Introducción a la evaluación de la erosión: métodos directos e indirectos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se presenta la temática de la evaluación de la erosión del suelo y se introduce la clasificación entre métodos directos y métodos indirectos.</div>
+                  <div class="content-text">Los métodos directos se describen como cualitativos y cuantitativos, enfocados en observar cualidades y cantidades de pérdida de suelo.</div>
+                  <div class="content-text">Los métodos indirectos se ejemplifican con la ecuación universal de pérdida del suelo para la estimación y predicción de la erosión.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7369" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:02:49)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Métodos directos cualitativos: indicadores biológicos y de tipo de erosión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los indicadores cualitativos se basan en la observación de tipos de erosión y en índices biológicos que describen la calidad y estado de la vegetación.</div>
+                  <div class="content-text">Se describen tipos de erosión como salpicadura, laminar, de surcos y su evolución en la superficie del suelo.</div>
+                  <div class="content-text">Se promete usar ejemplos visuales y descripciones de campo para reconocer los signos de erosión y su relación con la precipitación.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7391" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:11)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Métodos directos cuantitativos: medidas y herramientas de seguimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se explica la utilización de estacas con marcas del nivel del suelo para medir la pérdida y definir tasas de erosión en periodos de meses o años.</div>
+                  <div class="content-text">Se detallan seguimientos en embalses para calibrar la erosión a escala amplia y la importancia de estos datos en zonas extensas.</div>
+                  <div class="content-text">Se mencionan parcelas delimitadas y recolectores de corrientes como herramientas para cuantificar sedimentos arrastrados por lluvia y escorrentía.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7599" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:39)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.4</span>
+                  <span class="subsection-title">Métodos indirectos y la ecuación universal de pérdida del suelo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se introduce la ecuación universal de pérdida del suelo como método indirecto para estimar la pérdida anual de suelo en una zona concreta.</div>
+                  <div class="content-text">Se enumeran los factores que integran la ecuación: factor R de erosividad de la lluvia, factor K de erodibilidad del suelo, factor L por longitud de pendiente, factor S por pendiente, factor C por prácticas de manejo y factor P por medidas de control de erosión.</div>
+                  <div class="content-text">Se aclara que el cálculo de estos factores y la validez de los resultados dependen de la zona específica y sirven para predecir la erosión y orientar prácticas de conservación.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7664" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:44)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Tipos de erosión, indicadores físicos y biológicos, y ejemplos de campo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Clasificación de tipos de erosión en campo y su relación con la lluvia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se describen tipos de erosión causados principalmente por la lluvia, incluyendo erosión por salpicadura, laminar, formación de surcos y procesos de fusión que generan cárcavas.</div>
+                  <div class="content-text">Se enfatiza que la aplicación práctica de estos conceptos corresponde principalmente a zonas con lluvias intensas o continuas.</div>
+                  <div class="content-text">Se señalan imágenes y observaciones de campo que muestran la evolución y gravedad de la erosión en diferentes superficies.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7416" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Indicadores físicos de grado de erosión y su interpretación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se clasifican grados físicos de erosión en función de la profundidad y forma: grado uno con erosión laminar y desgaste uniforme; grado dos con elección de surcos e incisiones más notorias; grado tres con cárcavas profundas y surcos en metros.</div>
+                  <div class="content-text">Cada grado se asocia a características observables en el terreno que permiten estimar el nivel de erosión y el deterioro de la capa arable.</div>
+                  <div class="content-text">Se sugiere que estos indicadores físicos permiten priorizar intervenciones y mapear zonas con diferente nivel de riesgo.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7434" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:54)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Indicadores biológicos basados en la vegetación y exposición de raíces</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se definen indicadores biológicos según la vegetación: ausencia de cobertura vegetal con exposición de raíces y suelos desnudos indica alto grado de erosión.</div>
+                  <div class="content-text">Se describen niveles de vegetación desde denso sin exposición de raíces (grado nulo o bajo) hasta vegetación aclarada con raíces expuestas y pedestales de varios centímetros (grado medio a alto).</div>
+                  <div class="content-text">Se mencionan casos extremos donde las raíces muy expuestas, grandes pedestales, regueros y barrancos indican un grado muy alto de erosión.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7458" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.4</span>
+                  <span class="subsection-title">Ejemplos y observaciones de campo que ilustran procesos y causas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se muestran ejemplos de arena y tierra destilada por lluvias que dejan raíces expuestas, atribuyendo el fenómeno principalmente a la picadura (impacto de gotas).</div>
+                  <div class="content-text">Se observan desplazamientos del terreno por humedad continua o torrencial que generan visualización de raíces de árboles y pérdida de cobertura protectora.</div>
+                  <div class="content-text">Se citan factores humanos como la construcción de caminos y la deforestación que han contribuido a bajar niveles de riberas y exponer material detrítico, empeorando la erosión.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7505" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:05)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Prácticas de conservación del suelo y medidas de mitigación apropiadas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Uso de la ecuación y mapas de riesgo para elegir prácticas de conservación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La estimación de pérdida de suelo mediante la ecuación universal permite identificar periodicidad de procesos erosivos y diseñar mapas de riesgo y peligrosidad.</div>
+                  <div class="content-text">Con los valores estimados se pueden ajustar prácticas agrícolas y de gestión de cultivos para minimizar la erosión en cada zona.</div>
+                  <div class="content-text">La información cuantitativa orienta la selección de medidas de conservación más adecuadas según las condiciones locales y la severidad del proceso erosivo.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7694" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:14)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title">Prácticas vegetativas y de manejo para la conservación del suelo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se recomienda la reforestación con especies adecuadas y la recuperación de arbustos perdidos tras la deforestación para estabilizar el suelo a largo plazo.</div>
+                  <div class="content-text">Se propone el establecimiento de pastizales estables con carga ganadera adecuada, favoreciendo la capacidad de regeneración natural del pasto.</div>
+                  <div class="content-text">Se sugiere el uso de técnicas de cultivo poco agresivas y la siembra de especies autóctonas como medidas de restauración forestal efectivas.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7719" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:39)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title">Prácticas de manejo de campo y obras físicas de control</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Arado en curvas de nivel para prevenir la formación de surcos y erosión por pendiente, manteniendo la humedad y estructura del suelo.</div>
+                  <div class="content-text">Construcción de muros de contención, drenajes y barreras físicas para evitar desplazamientos de masas y deslizamientos en áreas vulnerables.</div>
+                  <div class="content-text">Construcción de bancales en agricultura de montaña y otras estructuras que reduzcan velocidad del agua y favorezcan la infiltración.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7733" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:53)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.4</span>
+                  <span class="subsection-title">Medidas complementarias y recomendaciones generales para reducir la pérdida del suelo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Fomento de una agricultura y ganadería no abusivas que eviten sobrepastoreo y degradación de la cubierta vegetal protectora.</div>
+                  <div class="content-text">Lucha contra incendios forestales y manejo racional de los bosques para conservar la cubierta vegetal y reducir la exposición del suelo.</div>
+                  <div class="content-text">Implementación de prácticas integradas que combinen soluciones vegetativas, de manejo y estructurales para una protección efectiva y sostenible del suelo.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7785" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:45)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="19">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">19</span>
+              <span class="section-title">Cierre de la sesión, tareas pendientes y comunicación final</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.1</span>
+                  <span class="subsection-title">Tarea pendiente, material visual y recordatorios para próximos pasos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se indica que queda una tarea pendiente ligada a una imagen referencial y a la continuidad del material de la clase.</div>
+                  <div class="content-text">Se menciona la existencia de una "trampa de agua" o elemento práctico ilustrativo relacionado con los contenidos vistos.</div>
+                  <div class="content-text">Se anuncia el cierre inminente de la sesión y la finalización de la presentación del docente.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7856" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:56)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.2</span>
+                  <span class="subsection-title">Despedida, comunicación de seguimiento y recursos de contacto</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El Monitor agradece la clase, felicita al docente y a los alumnos, y desea buenas noches a los asistentes.</div>
+                  <div class="content-text">Se informa que por el grupo de la clase se compartirán los materiales y que el monitor enviará el enlace de la asistencia.</div>
+                  <div class="content-text">Se recuerda a los participantes que, ante cualquier duda sobre los diplomados o servicios, pueden escribir a los números de contacto que aparecen en pantalla, y se cierra la sesión formalmente.</div>
+                  <a href="https://www.youtube.com/watch?v=bvibTyw5Wr4&start=7861" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:01)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GEOMECÁNICA SUBTERRÁNEA Y SUPERFICIAL".toUpperCase();
+      const TITULO_CLASE = "CLASE 20: CONTROL DE LA EROSIÓN Y DRENAJE EN MINERÍA A CIELO ABIERTO - 1RA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

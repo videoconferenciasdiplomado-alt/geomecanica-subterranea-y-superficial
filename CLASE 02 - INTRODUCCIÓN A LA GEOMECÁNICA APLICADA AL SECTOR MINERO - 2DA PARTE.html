@@ -1,0 +1,1756 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+      /* Estilos de balanceo de texto */
+      .header-content-box,
+      .header-compact-title,
+      .footer,
+      .section-title,
+      .subsection-title {
+        text-wrap: balance;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+            <h1>
+              <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+              <strong id="tituloDiplomado" style="display: block"></strong>
+            </h1>
+            <p id="tituloPrincipal"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción al curso y fundamentos del desate de rocas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Presentación y público objetivo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Saludo inicial y conexión de participantes: Profesor se conecta tras reporte de guardia en mina. Audiencia: desde estudiantes hasta superintendentes buscando actualización.</div>
+                  <div class="content-text">Enfoque práctico del curso: Diseñado según la realidad de la unidad del ponente. Cobertura de sostenimiento convencional y mecanizado.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=191" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:03:11)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Tipos de sostenimiento y áreas de trabajo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Sostenimiento convencional versus mecanizado: Convencional: cuadro, malla, cimbras, chocret, Splitset, Suélex. Mecanizado: uso de equipos tipo PAOS, volter, secciones más amplias.</div>
+                  <div class="content-text">Importancia de la geomecánica en distintas unidades: Procedimientos y adaptación según unidad y reto operativo.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=555" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:09:15)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.3</span>
+                  <span class="subsection-title">Qué es el desate y objetivo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Definición operativa del desate de rocas : Conjunto de prácticas para aflojar y hacer caer roca suelta de techo, frente y paredes.</div>
+                  <div class="content-text">Propósito principal: Garantizar seguridad y permitir labores como ventilado, regado, perforación y voladura.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=771" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:12:51)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.4</span>
+                  <span class="subsection-title">Causas de suelta de roca</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Presiones de roca y profundidad: Ejemplo: unidad con >500 m donde presiones parten sostenimientos.</div>
+                  <div class="content-text">Discontinuidades y fallas: Formación de cuñas ocultas y espejos de falla que producen deslizamientos.</div>
+                  <div class="content-text">Efectos de la voladura y equipos de perforación: Ondas expansivas por voladura; equipos como Jacqueline o Wolter generan ondas al perforar.</div>
+                  <div class="content-text">Presencia de agua y otros factores: Agua, forma/orientación del hueco, secuencia de avance y estándares de perforación influyen.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=882" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:14:42)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Gestión de responsabilidades y estándares operativos de seguridad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Responsabilidad del ingeniero geomecánico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Primera línea de responsabilidad por caída de rocas: Se exige evaluación geomecánica y recomendaciones para el desate y sostenimiento.</div>
+                  <div class="content-text">Documentación y procedimientos: Generar procedimientos específicos de desate, control y registro para auditorías. Firma del trabajador y del jefe de guardia en cuadernos de geomecánica.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=664" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:11:04)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Riesgos laborales y prevención</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Consecuencias de desatar en condiciones inseguras: Accidentes por desatar sobre equipos, resbalones y caídas con heridas graves o fatales.</div>
+                  <div class="content-text">Formación y conducta del trabajador: Necesidad de experiencia, uso de EPP, respeto de procedimientos y rutas de escape.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=3204" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:53:24)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Preparación y seguridad previa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Verificación de seguridad y EPP : Uso obligatorio de casco, lentes, guantes, mameluco, botas, respirador, tapones auditivos.</div>
+                  <div class="content-text">Ventilación y visibilidad de la zona: Asegurar flujo de aire suficiente y buena iluminación (lámpara personal o reflectores).</div>
+                  <div class="content-text">Inspección de fracturas, tiros cortados y estado del sostén: Lavado de superficie para identificar fallas ocultas y reducir polvo. En terreno de muy mala calidad, evitar lavado porque puede elevar la gorra.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=1210" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:20:10)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.4</span>
+                  <span class="subsection-title">Herramientas y selección de barretillas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Selección según altura y ergonomía: 4 ft para 2 m, 6 ft para 2.5–3 m, 8–12 ft para 4–5 m; considerar talla del trabajador.</div>
+                  <div class="content-text">Estado y diseño de la barretilla: Puntas: una aguda y otra con ángulo ~45° para palanquear; extremos en perfecto estado.</div>
+                  <div class="content-text">Disponibilidad y ubicación: Juego de barretillas en frente de trabajo y repuesto en stand-by; porta-barretillas en labores.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=1514" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:25:14)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Preparación del entorno y ejecución técnica del desate</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Lavado de la superficie y beneficios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Objetivos del lavado previo al desate: Identificar tiros cortados, reducir polvo y mejorar visibilidad. En ambientes calurosos ayuda a enfriar área de trabajo.</div>
+                  <div class="content-text">Verificación de equipos de lavado: Revisar mangueras, empalmes, fugas y caudal de agua.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=1264" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:21:04)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Identificación de problemas por voladura</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Efectos de la voladura en la identificación de fracturas: Polvo y escombros pueden ocultar fracturas; el lavado revela estas condiciones.</div>
+                  <div class="content-text">Importancia de estándares de perforación: Ajustar mallas y patrones de taladro según clasificación de roca (3A, 3B, 4A, 4B, 5).</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=1355" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:22:35)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Metodología y posiciones de trabajo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Dirección del desate y postura: De afuera hacia adentro, desde techo seguro; mantener pies firmes y equilibrio. Agarre de la barretilla con ambas manos, maniobrar a ≤45° respecto a horizontal.</div>
+                  <div class="content-text">Trabajo en equipo y observación: Dos personas: uno desata y otro observa la roca y la trayectoria de caída. Uso de líneas de vida y andamios para desates de gran altura.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=1860" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:31:00)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.4</span>
+                  <span class="subsection-title">Pasos operativos y acciones según resultado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Secuencia práctica: razonar, organizar, clasificar y actuar: Identificar problemas, preparar superficie, seleccionar barretilla y golpear/escuchar.</div>
+                  <div class="content-text">Interpretación del sonido al golpear: Sonido metálico indica firme; sonido "bombo" o hueco indica roca suelta.</div>
+                  <div class="content-text">Si la roca no cae con barretilla: Informar supervisor para uso de explosivo, instalar sostenimiento o cerrar la labor. Alternativas: plasteo, cargado y retirada mecánica si es necesario. Hacer abertura con punta y vertilla para palanquear hasta que caiga la roca.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=2946" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:49:06)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Evaluación de estructuras críticas y operaciones en zonas especiales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Identificación visual y mapeo de cuñas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Señales visuales de falla y cuñas : Espejo de falla perpendicular al eje de la labor, planchones y chimeneas conectadas.</div>
+                  <div class="content-text">Importancia del mapeo y campañas de cuñas: Próxima clase incluirá reconocimiento y recomendaciones para uso profesional. Mapeo con brújula y protactor para rumbo, buzamiento y contrabusamiento.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=931" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:15:31)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Casos prácticos y videos demostrativos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplos en obra: zonas alteradas y chimeneas: Necesidad de barretillas adecuadas, uso de amarre cuando hay chimeneas vacías.</div>
+                  <div class="content-text">Procedimientos complementarios mostrados en videos: Colocación de guarda-cabeza, sobrecuadros y estándares de armado de cuadros. Demostraciones de extracción mecánica de bloques (retroexcavadora/arquechavadora) y coordinar operación según tamaño del bloque.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=2136" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:35:36)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Desate sobre carga y uso de equipos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ubicación y acciones cuando se desata sobre carga: Desatador debe situarse donde pueda dar pasos seguros y tener rutas de escape. Usar seguridad y línea de vida en zonas de piques.</div>
+                  <div class="content-text">Uso de scoop o equipo para facilitar desate: Preparar media luna con scoop para permitir entrada del desatador y retirar material. Evitar maquinaria que pueda generar caída de personas; coordinar con operador.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=1965" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:32:45)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.4</span>
+                  <span class="subsection-title">Campañas y desates en grandes labores</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Desates por campañas en zonas con roca relajada: Equipos de 4–5 personas para desatar frente amplio y mantener zonas de pique/ventilación.</div>
+                  <div class="content-text">Inspección periódica en piques y ascensores: Re-desates puntuales en piques usados para transporte de personal o mineral profundo.</div>
+                  <div class="content-text">Secuencia: desatar, limpiar con scoop, instalar guardacabeza y sostenimiento metro a metro para avanzar seguro.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=3066" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:51:06)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Sostenimiento de labores verticales y control normativo de estándares</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Normas y estándares de cuadros de madera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Objetivo del estándar actualizado: Normar trabajos de sostenimiento en cuadros y chimeneas según evaluación geomecánica.</div>
+                  <div class="content-text">Aplicabilidad y referencias: Labores de convención que requieren sostenimiento con madera; valores RMR de referencia. Documentos: cuaderno de labor, cuaderno de evaluación geomecánica y cartilla GCI.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=2445" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:40:45)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Diseño y componentes del cuadro</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Dimensiones y elementos principales : Postes de 7" de diámetro, sombrero 8", empaquetado en cajas, patillas 4–8 pulgadas. Espacios entre sombreros, puntales de avance y detalles de mortero y empaquetado.</div>
+                  <div class="content-text">Procedimiento de armado y responsabilidades: Jefe de mina, jefe de guardia, supervisor y perforista deben reportar condiciones atípicas. Registros y firmas obligatorias para auditoría.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=2510" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:41:50)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Actualización normativa y registros</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Actualizaciones del estándar en marzo (año indicado): Documento requiere firma y copias para revisión por jefe de guardia y auditorías.</div>
+                  <div class="content-text">Documentos y controles requeridos: Cuaderno de labor, inspección planificada, identificación de peligros y cuaderno geomecánico. Formatos en varias versiones; versión actual optimizada (v5) con diagramas, planta y copias para archivo.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=2445" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:40:45)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.4</span>
+                  <span class="subsection-title">Relación con geofísica y monitoreo sísmico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Integración de información sísmica en informes geomecánicos: Valores RC2 y registro de eventos sísmicos para evaluar energía y riesgo.</div>
+                  <div class="content-text">Uso de datos para decisiones operativas: Incluir registros sísmicos y reacomodamientos de roca tras eventos para ajustes de sostenimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=3419" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(00:56:59)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Soluciones prácticas en campo y caracterización del macizo rocoso</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Ejemplos de intervención y soluciones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Acceso a contactos y sostén de taludes: Ingreso por zonas alternativas, amarrado de talud con bolillos y bolsas, colocación de carga sobre cuadros para estabilizar.</div>
+                  <div class="content-text">Extracción de bloques pesados: Coordinación con retroexcavadora/arquechavadora para mover bloques de hasta ~2 toneladas; planificar limpieza y protección del personal antes de maniobra.</div>
+                  <div class="content-text">Uso de voladura controlada: Cuando palanqueo y desate manual no logran desprender la roca, evaluar disparo controlado bajo supervisión y con guardacabeza instalado.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=3814" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:03:34)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Observaciones de campo y lecciones operativas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Identificación de cuñas y bloques que no responden al palanqueo: Registrar condición, limpiar, cortar malla si es necesario y preparar sostenimiento inmediato.</div>
+                  <div class="content-text">Importancia de la supervisión geomecánica: Geomecánicos deben liderar la solución, supervisar campañas de SAT y validar que la labor quede segura antes del tránsito de equipos y personal.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=4062" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:07:42)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Procedimiento de mapeo con brújula y protactor</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Levantamiento y orientación de la labor: Colocar Norte, medir rumbo con brújula y ángulos con protactor desde el centro de la labor. Registrar rumbo y buzamiento, y calcular contrabusamiento para la carpeta de mapeo.</div>
+                  <div class="content-text">Dibujado y registro de estructuras: Plasmar fallas, vetas y contactos en planta y secciones; anotar distancia al tope y persistencia.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=5302" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:28:22)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.4</span>
+                  <span class="subsection-title">Parámetros para clasificación RMR y su uso</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Factores evaluados en campo: Resistencia de roca intacta (golpe de picota/barretilla), RQD, espaciamiento, persistencia, apertura, rugosidad, relleno, alteración y agua.</div>
+                  <div class="content-text">Cálculo y ajuste de RMR : Sumar puntajes y aplicar ajustes por orientación relativa; ejemplos prácticos muestran RMR que determina tipo de roca (3A, 3B, 4A, etc.) y sostenimiento recomendado.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=5853" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:37:33)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Administración del cuaderno geomecánico y conclusiones de control operativo</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Formato, uso y firmas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Estructura del cuaderno: Identificación de mina, tajo, sección, responsable, fecha, hora, RMR, tipo de roca y recomendaciones de sostenimiento. Versiones imprimibles con copias (amarilla para geomecánica, azul para jefe de guardia) y vinculación a Excel para gestión.</div>
+                  <div class="content-text">Procedimientos y periodicidad: SAT de rocas programado según riesgo (por ejemplo, cada hora en condiciones críticas) y control de labores temporales o permanentes.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=5778" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:36:18)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Recomendaciones geomecánicas y registros</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Acciones correctivas y sostenimiento propuesto: Medición correctiva, SAT de rocas, perfilado de sección y sostenimiento temporal (malla + split set) seguido de voladura controlada si corresponde.</div>
+                  <div class="content-text">Detalles de sostenimiento y espaciados: Opciones: cuadro completo, sobrecuadro, guardacabezas, puntales, patillas, cimbra, Splitset, Suélex; marcar con X en el cuaderno el tipo aplicado.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=6108" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:41:48)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Implementación y mejora continua</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Mejora de formatos y documentación: Versiones iterativas del cuaderno para ahorrar tiempo y estandarizar registros; incluir diagramas, planta, y espacio para firmas y observaciones.</div>
+                  <div class="content-text">Capacitación y responsabilidad: Firmas del trabajador y jefe de guardia; responsabilidad compartida entre geomecánica, jefe de mina y supervisores.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=6196" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:43:16)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.4</span>
+                  <span class="subsection-title">Integración con gestión y costos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Costos y logística del registro: Impresión y encuadernado de cuadernos (ejemplo de 50 unidades), códigos y control documental para trazabilidad.</div>
+                  <div class="content-text">Uso operativo del cuaderno: Facilita comunicación entre áreas, soporta auditorías y permite programar mantenimientos y SAT según clasificación de riesgo.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=6617" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:50:17)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Parámetros geomecánicos y conceptos clave</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">RQD, espaciamiento y persistencia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">RQD (Rock Quality Designation) : Porcentaje de testigos mayores de 10 cm sobre longitud de taladro; ejemplo cálculo para obtener 80%.</div>
+                  <div class="content-text">Espaciamiento de juntas: Distancia perpendicular entre fracturas; mayor espaciamiento implica roca más competente.</div>
+                  <div class="content-text">Persistencia: Longitud de la fractura en área; mayor persistencia reduce competencia de la roca.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=6783" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:53:03)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Apertura, rugosidad, relleno, intemperización y agua</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Apertura: Separación entre paredes de la discontinuidad; aperturas mayores reducen la competencia de la roca.</div>
+                  <div class="content-text">Rugosidad: Evaluación táctil o con herramientas; determina comportamiento de la discontinuidad.</div>
+                  <div class="content-text">Relleno: Material dentro de la fractura (arcilla, panizo, cuarzo, conglomerado, etc.) que afecta fricción y estabilidad.</div>
+                  <div class="content-text">Intemperización: Deterioro por agua, viento o procesos químicos que alteran la roca y su resistencia.</div>
+                  <div class="content-text">Agua: Agua reduce fricción, altera arcillas y promueve caída de bloques; su presencia es factor crítico en evaluación RMR.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=6984" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(01:56:24)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Geología estructural aplicada y herramientas de zonificación operativa</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Sulfuros, diques y contactos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Sulfuros primarios y asociaciones: Presencia de pirita y otros sulfuros primarios; pueden asociarse a galena u otros minerales.</div>
+                  <div class="content-text">Diques como intrusiones y su efecto estructural: Diques generan rotura de las cajas, desplazan la estructura mineralizada y pueden ser continuos desde metros hasta un kilómetro. Pueden rellenar fallas con roca dura y alteran la continuidad mineral.</div>
+                  <div class="content-text">Contactos sulfuro-roca volcánica: En contactos el mineral puede desaparecer al cruzar un dique; la ubicación y el desplazamiento deben delinearse por geólogos.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=7205" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:00:05)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Fallas y su clasificación operativa</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Características de fallas en labores: Toda falla tiene rumbo y dirección; pueden presentar espejos de falla y capas de arcilla que afectan estabilidad.</div>
+                  <div class="content-text">Evaluación geomecánica de fallas: Determinar si la falla genera arcillas, si altera la caja y si es favorable o desfavorable para sostenimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=7268" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:01:08)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Cartillas geomecánicas y tipos de sostenimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Cartillas mecanizadas y convencionales: Ejemplos de cartillas que indican tipo de pernos, shockers y sostenimiento por tipo de labor.</div>
+                  <div class="content-text">Vinculación tipo de roca y autosoporte: Tipos de roca (3A, 3B, 4A, 4B, 5) asociados a recomendaciones de autosoporte y espaciamientos; no reemplazan evaluación RMR directa.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=7361" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:02:41)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.4</span>
+                  <span class="subsection-title">Frecuencia de redesatado y cuaderno de desate</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Relajación de la roca y frecuencia de revisiones: Roca muy mala: desate cada 15 minutos; 4A/4B: 30 minutos; 3B: 1 hora; 3A: hasta 2 horas según condición.</div>
+                  <div class="content-text">Registro y control: Implementar cuaderno de desate para anotar horas de desate y evidenciar cumplimiento ante auditorías.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=7484" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:04:44)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Metodologías de modelamiento numérico y respuesta dinámica del sostenimiento</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Estándares internacionales y adaptación local</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Origen y ajuste del estudio geomecánico: Basado en estándares como Viennasky, adaptados a la realidad local de la unidad.</div>
+                  <div class="content-text">Uso práctico de modelos y delineado: Geólogos modelan movimientos y estructuras para prever desplazamientos del mineral y planificar sostenimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=7569" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:06:09)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Capacitación en software y cursos recomendados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Formación en RockScience y herramientas asociadas: Recomendación de curso RC2 de RockScience; uso de software (Face 8.0 u otras versiones) en módulos prácticos.</div>
+                  <div class="content-text">Entrega de material y ejercicios: Próximo módulo incluirá ejercicios y provisión de software para elaborar modelos y prácticas.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=7766" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:09:26)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Ondas expansivas y consecuencias de voladura</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Impacto de voladuras en estabilidad y personal: Voladura genera ondas expansivas que rompen roca circundante y pueden poner en riesgo vidas por efecto de sobrepresión.</div>
+                  <div class="content-text">Consideraciones en planificación de disparos: Evaluar protección del personal y del sostenimiento antes de volar; coordinar con geomecánica.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=7650" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:07:30)</span></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.4</span>
+                  <span class="subsection-title">Sostenimiento pasivo y capacidad de carga</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Ejemplos de sostenimiento pasivo eficaz: Puntales redondos de 6–7" y tablas de gran sección pueden soportar cargas importantes al permitir la relajación controlada de la roca.</div>
+                  <div class="content-text">Integración con perfilado y armado de tolvas/chimeneas: Retirar zonas afectadas y armar tolvas/chimeneas según estándar para garantizar seguridad durante avance.</div>
+                  <a href="https://www.youtube.com/watch?v=_-Ia3JLeWYo&start=7679" class="youtube-link" target="_blank">Ver en YouTube <span class="timestamp">(02:07:59)</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+        <span style="display: block; font-weight: bold">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+        <span style="display: block; font-style: italic">Material exclusivo para estudiantes de EDUMIN</span>
+        <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block">https://www.edumin.pe/</a>
+      </p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GEOMECÁNICA SUBTERRÁNEA Y SUPERFICIAL".toUpperCase();
+      const TITULO_CLASE = "CLASE 02: INTRODUCCIÓN A LA GEOMECÁNICA APLICADA AL SECTOR MINERO - 2DA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

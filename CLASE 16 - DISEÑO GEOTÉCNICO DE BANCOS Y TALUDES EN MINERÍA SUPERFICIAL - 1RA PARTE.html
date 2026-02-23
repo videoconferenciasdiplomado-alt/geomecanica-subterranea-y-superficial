@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+/* Estilos de balanceo de texto */
+.header-content-box,
+.header-compact-title,
+.footer,
+.section-title,
+.subsection-title {
+    text-wrap: balance;
+}
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition: max-height 0.5s ease-out, opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+  <h1>
+    <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+    <strong id="tituloDiplomado" style="display: block;"></strong>
+  </h1>
+  <p id="tituloPrincipal"></p>
+</div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción al curso y objetivo general</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Presentación del profesor y objetivos de la clase</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El profesor Mauricio Riveros, ingeniero geólogo con experiencia en geomecánica subterránea y superficial, presenta la clase número 16 del diplomado.</div>
+                  <div class="content-text">Objetivo: introducir la geotecnia en superficie, diferenciar tipos de explotación minera y centrar el curso en taludes y parámetros geotécnicos.</div>
+                  <div class="content-text">Menciona herramientas y software habituales en la industria: Teswick, Dips, RS2, UnW, Vulcan, y la exigencia de informes preliminares, de explotación y de cierre por auditorías.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=195" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:03:15)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Alcance del temario y estructura de próximas sesiones</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Contenidos previstos: definición de talud, parámetros geotécnicos para diseño de bancos y taludes, geometría, altura, ángulos, métodos de análisis (límite y numéricos) y factores de seguridad.</div>
+                  <div class="content-text">Segunda clase: uso de software RS2 y análisis numérico; conceptos básicos ahora y aplicación práctica en próximas sesiones.</div>
+                  <div class="content-text">Importancia de informes de preevaluación para acceso, alturas de bancos, alteración de roca y tipos de material (panizo, conglomerado, morreno, cuaternario).</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=232" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:03:52)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Definiciones, clasificación y causas de inestabilidad de taludes</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Definición de talud, estabilidad y deslizamiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Talud: cualquier superficie inclinada respecto a la horizontal que adopta la estructura del suelo o roca.</div>
+                  <div class="content-text">Estabilidad: seguridad de una masa de tierra frente a falla o movimiento; deslizamiento: rotura y desplazamiento de suelo por debajo del talud.</div>
+                  <div class="content-text">Repetición de concepto: deslizamiento implica movimiento hacia abajo y fuera de la masa del suelo.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=593" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:09:53)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Clasificación de taludes y ejemplos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Taludes naturales por agentes naturales: erosión, lomas, valles, acantilados, costas y derríos.</div>
+                  <div class="content-text">Taludes artificiales por la acción humana: terraplenes, presas, botaderos y cortes de excavación sin soporte.</div>
+                  <div class="content-text">Relevancia en ingeniería civil: cortes, excavaciones en laderas, terraplenes y presas de tierra como ejemplos de análisis necesarios.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=631" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:10:31)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.3</span>
+                  <span class="subsection-title">Causas de aumento de esfuerzos y disminución de resistencia</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Aumentos de esfuerzo: cargas extremas por edificaciones, agua, nieve, aumento de humedad, excavaciones y presión de agua en grietas.</div>
+                  <div class="content-text">Disminución de resistencia: presión de agua intersticial, destrucción de estructura por vibraciones o sismos, deterioro del material cementante y pérdida de tensión capilar por secado.</div>
+                  <div class="content-text">Consecuencia: cuando la resistencia al corte es excedida por los esfuerzos cortantes, se produce falla en el talud.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=706" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:11:46)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Tipos de modos de falla y ejemplos ilustrativos</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Formas de falla: grietas, desprendimientos y derrumbes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Grietas de tracción y rotura a lo largo de superficies de deslizamiento que generan movimientos locales o de borde.</div>
+                  <div class="content-text">Desprendimientos o desplomes: caída abrupta de rocas por pérdida de apoyo en la base de una ladera, ocasionados por erosión, presión de agua o sismos.</div>
+                  <div class="content-text">Ejemplos visuales y explicación de cómo la meteorología y la infiltración fomentan desprendimientos.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=766" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:12:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Fallas por rotación y traslación con características y causas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Falla por rotación: superficies de falla cóncavas asociadas a suelos cohesivos, movimiento en masa a lo largo de superficie curva.</div>
+                  <div class="content-text">Falla por traslación: superficies planas y paralelas al talud, comunes en suelos sin cohesión o con planos de debilidad, desplazamientos horizontales importantes.</div>
+                  <div class="content-text">Ejemplos con imágenes de viviendas desplazadas por suelos húmedos y vegetación que indica saturación.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=918" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:15:18)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.3</span>
+                  <span class="subsection-title">Flujos, licuación y fallas inducidas por sismo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Flujos: movimientos con grandes deformaciones internas, comportamiento similar a fluido viscoso, típicos en materiales finos saturados, altamente destructivos.</div>
+                  <div class="content-text">Licuación y lateral spread (lateral split): fenómenos en arenas limosas saturadas por sismo o aumento del nivel freático, pérdida de tensiones efectivas y comportamiento semilíquido.</div>
+                  <div class="content-text">Casos reales: deslizamientos inducidos por terremotos (El Salvador, La Conchita California) y la influencia de arcillas y cuaternarios en fallas rápidas.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=1033" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:17:13)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Acciones sobre taludes y evaluación del factor de seguridad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Concepto de factor de seguridad y criterios de aceptación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Definición: relación entre la resistencia al corte disponible y el esfuerzo cortante actuante en una superficie potencial de falla.</div>
+                  <div class="content-text">Valores típicos: mínimo general para labores permanentes 1.4–1.5, temporales alrededor de 1.2, y clasificación según reglamentos.</div>
+                  <div class="content-text">Interpretación: FS > mínimo reglamentario = talud estable; FS entre 1 y mínimo = estable pero inseguro; FS < 1 = falla inminente y geometría no aceptable.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=1235" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:20:35)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Principales acciones que generan esfuerzos cortantes en taludes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Peso propio de la masa de suelo como acción constante que genera esfuerzos internos.</div>
+                  <div class="content-text">Sobrecargas externas: edificaciones, tráfico vehicular, maquinaria y concentración de personas cerca de excavaciones.</div>
+                  <div class="content-text">Fuerzas hidrológicas: infiltración de agua superficial o subterránea durante lluvias que incrementan esfuerzos y reducen resistencia efectiva.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=1883" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:31:23)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Procedimiento general para el análisis de estabilidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Planteamiento de superficies potenciales de deslizamiento y evaluación múltiple de planos para identificar el menor FS.</div>
+                  <div class="content-text">Inclusión de todas las acciones relevantes: peso propio, sismo, infiltración y sobrecargas.</div>
+                  <div class="content-text">Decisión basada en el mínimo FS entre todas las superficies propuestas; si resulta menor que el reglamento, proponer cambios geométricos o elementos de estabilización.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=2443" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:40:43)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Aplicaciones prácticas y ejemplos de situaciones a evaluar</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Taludes en cortes de vías y consideración topográfica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Caso: corte en sección trapezoidal para construir vía, formación de taludes en bordes y necesidad de garantizar seguridad del servicio de la vía.</div>
+                  <div class="content-text">Procedimiento: proponer superficies potenciales, evaluar acciones (principalmente peso propio) y comparar FS con valores mínimos reglamentarios.</div>
+                  <div class="content-text">Importancia de topografía y subdivisión del talud en sectores con altura y pendiente promedio para análisis detallado.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=2513" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:41:53)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Taludes en rellenos y terraplenes con cargas vehiculares</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Caso: terraplén para vía en valle donde talud soporta no solo su peso, sino cargas de tráfico y estructura de la vía.</div>
+                  <div class="content-text">Evaluación: identificar superficies potenciales, determinar propiedades geotécnicas del material y calcular FS para todas las superficies propuestas.</div>
+                  <div class="content-text">Criterio de aceptación: el menor FS encontrado debe ser mayor o igual al mínimo exigido por normativa para considerar el talud estable.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=2721" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:45:21)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.3</span>
+                  <span class="subsection-title">Excavaciones verticales, zanjas y sótanos con sobrecargas cercanas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Caso de zanja con pared vertical sometida a peso propio, sobrecargas por personal o maquinaria y riesgo para población cercana.</div>
+                  <div class="content-text">Medidas preventivas en obra: delimitación con cintas, control de afluencia de personas y análisis de FS considerando posibles sobrecargas accidentales.</div>
+                  <div class="content-text">En construcción de sótanos, la proximidad y tipo de cimentación de edificaciones deben evaluarse para decidir inclusión en análisis de estabilidad.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=2852" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:47:32)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Metodología, parámetros geotécnicos y pautas para análisis</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Modelos matemáticos y referencias bibliográficas para cálculo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Introducción a modelos matemáticos que permiten calcular el factor de seguridad basados en textos guía como Braja Das en fundamentos de ingeniería geotécnica.</div>
+                  <div class="content-text">Alcance: esta introducción se centrará en análisis de estabilidad, sin abordar técnicas de estabilización (muros, anclajes) en detalle.</div>
+                  <div class="content-text">Próxima etapa: segunda parte del curso dedicada al desarrollo de modelos específicos y aplicaciones numéricas.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=3287" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:54:47)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Caracterización geométrica y topográfica necesaria antes del análisis</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Partes del talud a identificar: cabeza o corona, pie del talud, altura y pendiente, y variaciones en la longitud del talud.</div>
+                  <div class="content-text">Necesidad de levantamiento topográfico detallado para dividir el talud en sectores si la superficie es irregular y asignar alturas y pendientes promedio.</div>
+                  <div class="content-text">Relación entre geometría y selección de superficies potenciales de falla para el cálculo del FS.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=3383" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:56:23)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.3</span>
+                  <span class="subsection-title">Caracterización geotécnica y parámetros requeridos para diseño</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Recolección de propiedades geotécnicas del macizo: cohesión, ángulo de fricción, condiciones drenadas/no drenadas, presencia de capas alteradas como panizo o cuaternario.</div>
+                  <div class="content-text">Realización de ensayos y mediciones para obtener resistencia al corte y comportamiento frente a humedad y presión de poros.</div>
+                  <div class="content-text">Utilización de estas propiedades junto con las acciones identificadas para calcular el FS mediante métodos límite o numéricos en software especializado.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=3537" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:58:57)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Procedimiento paso a paso para el análisis y herramientas informáticas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Pasos operativos para el cálculo del factor de seguridad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Paso 1: caracterización geométrica mediante topografía que defina cabeza, pie, altura y pendientes del talud.</div>
+                  <div class="content-text">Paso 2: caracterización geotécnica con ensayos in situ y de laboratorio para obtener parámetros de resistencia y permeabilidad.</div>
+                  <div class="content-text">Paso 3: proponer superficies potenciales de deslizamiento y calcular FS para cada una bajo las acciones establecidas.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=3531" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:58:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Herramientas informáticas y métodos de cálculo recomendados</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Software mencionados para apoyo en análisis: GEO5, Slide y otros programas que facilitan evaluación de taludes y cálculo del factor de seguridad.</div>
+                  <div class="content-text">Métodos: análisis límite (método de equilibrio límite) y métodos numéricos (elementos finitos/elementos discretos) para considerar discontinuidades y complejidad geométrica.</div>
+                  <div class="content-text">Uso combinado de modelos manuales y herramientas informáticas para validar resultados y verificar el menor FS hallado.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=3551" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:59:11)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.3</span>
+                  <span class="subsection-title">Criterios de decisión y próximos pasos en proyectos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Determinar el menor FS entre todas las superficies analizadas y compararlo con el mínimo exigido por la normativa para decidir si el talud es aceptable.</div>
+                  <div class="content-text">Si el FS es insuficiente, evaluar cambios geométricos, control de aguas, o proponer elementos de estabilización en etapas posteriores del proyecto.</div>
+                  <div class="content-text">Preparación de informes técnicos preliminares que incluyan evaluación geométrica, geotécnica y propuesta de acciones según el resultado del análisis.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=3596" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:59:56)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Introducción al estudio y metodología general</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Importancia de caracterizar geométrica y geotécnicamente la masa de suelo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Debe conocerse detalladamente la estratigrafía y propiedades del suelo que integran la masa implicada en el talud.</div>
+                  <div class="content-text">La información geométrica y geotécnica permite definir los tipos de movimiento posibles y las superficies potenciales de deslizamiento.</div>
+                  <div class="content-text">A partir de esas superficies se evaluará el factor de seguridad mediante modelos matemáticos y análisis comparativos.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=4260" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:11:00)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Procedimiento para proponer y evaluar superficies potenciales de deslizamiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se propone la mayor cantidad de superficies potenciales variando forma, posición del centro y radio cuando sean circulares.</div>
+                  <div class="content-text">En cada superficie se calcula el factor de seguridad; el factor del talud será el menor entre todos los evaluados.</div>
+                  <div class="content-text">El talud se considera estable sólo si ese menor factor es mayor al mínimo exigido por normativa.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=4306" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:11:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.3</span>
+                  <span class="subsection-title">Consideración de acciones y herramientas computacionales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las acciones que influyen incluyen peso propio, sobrecargas, flujo de agua y sismo; estas pueden incorporarse al análisis.</div>
+                  <div class="content-text">Métodos simples se usan para comprensión manual; análisis complejos requieren sectorización y herramientas computacionales.</div>
+                  <div class="content-text">Se plantean conceptos de factores de seguridad globales y parciales antes de introducir métodos específicos como el de Schulman.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=4819" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:20:19)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Tipos de movimiento y formas de superficie potencial de deslizamiento</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Movimiento translacional y condiciones que lo favorecen</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Movimiento caracterizado en masas con espesor pequeño respecto a la altura del talud y superficies paralelas al talud.</div>
+                  <div class="content-text">Se presenta en materiales granulares poco cohesivos o cuando existe un cambio brusco de resistencia entre capas.</div>
+                  <div class="content-text">El plano de deslizamiento es aproximadamente paralelo al frente del talud, y se analiza con métodos de taludes infinitos.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=4399" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:13:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Movimiento rotacional y formas de falla en taludes finitos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Taludes finitos suelen fallar por rotación, con superficies curvas caracterizables por un centro de giro y un radio.</div>
+                  <div class="content-text">Materiales homogéneos tienden a presentar superficies de falla aproximadamente circulares o cilíndricas.</div>
+                  <div class="content-text">En presencia de variaciones importantes de materiales pueden proponerse formas no circulares como espirales logarítmicas.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=4557" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:15:57)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.3</span>
+                  <span class="subsection-title">Representación práctica y uso de programas para las superficies</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Muchos programas asumen superficies cilíndricas para evaluación del factor de seguridad.</div>
+                  <div class="content-text">Otros programas permiten combinar planos rectos y curvos, proponiendo diversas formas según la estratigrafía.</div>
+                  <div class="content-text">En la práctica se crea una malla de centros y radios para evaluar múltiples superficies y escoger el factor más crítico.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=4651" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:17:31)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Evaluación práctica de superficies y consideraciones finales de análisis</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Procedimiento de malla de centros y radios para búsqueda de superficies críticas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se plantea una malla con diferentes puntos de prueba (centros) y radios para generar múltiples superficies potenciales evaluables.</div>
+                  <div class="content-text">Se busca el factor de seguridad más bajo entre las superficies evaluadas para asignarlo como factor del talud.</div>
+                  <div class="content-text">Entre las superficies pueden aparecer fallas superficiales, profundas, de pie del talud o internas al cuerpo del talud.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=4747" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:19:07)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Acciones adicionales y efectos en la estabilidad del talud</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las sobrecargas por estructuras o vías, la infiltración y las acciones sísmicas pueden reducir el factor de seguridad y llevar a la falla.</div>
+                  <div class="content-text">La fuerza de infiltración en particular puede reducir significativamente el factor de seguridad en casos de taludes con agua.</div>
+                  <div class="content-text">En análisis prácticos se incluyen estas acciones para evaluar condiciones secas, con infiltración y situaciones dinámicas.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=4819" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:20:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.3</span>
+                  <span class="subsection-title">Interpretación de superficies potenciales versus superficie de deslizamiento efectiva</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Mientras el talud mantenga factores de seguridad por encima de uno, todas las superficies propuestas son potenciales, no necesariamente reales.</div>
+                  <div class="content-text">La superficie que se convierte en la efectiva es aquella en la cual el esfuerzo cortante actuante supera la resistencia; su factor tiende a la unidad.</div>
+                  <div class="content-text">Las variaciones estratigráficas y de acciones locales afectan qué tramo de la superficie potencial llegará a fallar y a qué condiciones.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=5251" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:27:31)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Definición y cálculo del factor de seguridad global y su interpretación</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Concepto de factor de seguridad global y su relación resistencia/Esfuerzo cortante</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El factor de seguridad global es la razón entre la resistencia disponible en el plano y el esfuerzo cortante actuante.</div>
+                  <div class="content-text">Resistencia y esfuerzos cortantes se consideran como valores promedio a lo largo de la superficie potencial de deslizamiento.</div>
+                  <div class="content-text">La resistencia proviene de parámetros de corte (cohesión efectiva C' y ángulo de fricción φ'), y el esfuerzo cortante depende de las acciones presentes.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=4931" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:22:11)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Promedios, sectorización y limitaciones de cálculo manual</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">A lo largo de la superficie pueden existir variaciones en propiedades y acciones; por ello se usan esfuerzos y resistencias promedio.</div>
+                  <div class="content-text">Para mayor precisión se divide la superficie en zonas y se asignan resistencias y cortantes a cada zona, generalmente con ayuda de software.</div>
+                  <div class="content-text">Métodos más avanzados permiten incorporar complejidad de acciones y geometría que el cálculo manual no puede abordar eficientemente.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=4986" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:23:06)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.3</span>
+                  <span class="subsection-title">Interpretación práctica del factor de seguridad asignado al talud</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El valor del factor de seguridad asignado al talud es un promedio resultante del análisis sectorizado o global.</div>
+                  <div class="content-text">En la práctica se trabaja con el valor medio del factor de seguridad; existen métodos probabilísticos que describen su variabilidad.</div>
+                  <div class="content-text">El criterio de aceptación es que el factor medio encuentre por encima del mínimo reglamentario para considerar estable el talud.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=5114" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:25:14)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="12">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">12</span>
+              <span class="section-title">Relación entre ensayos de laboratorio (corte directo) y parámetros desarrollados en la masa</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.1</span>
+                  <span class="subsection-title">Comparación conceptual entre ensayo de corte directo y análisis de estabilidad en taludes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En la prueba de corte directo se conoce el plano de falla y se determinan parámetros de resistencia (C' y φ') trazando la envolvente de falla.</div>
+                  <div class="content-text">El ensayo permite obtener la resistencia máxima para un esfuerzo normal determinado; es la envolvente de Coulomb.</div>
+                  <div class="content-text">En el talud la superficie potencial es análoga al plano de ensayo, pero las acciones varían e influyen en la resistencia desarrollada.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=5665" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:34:25)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.2</span>
+                  <span class="subsection-title">Concepto de cohesión efectiva desarrollada y ángulo de fricción efectivo desarrollado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">C' y φ' son los parámetros máximos que puede ofrecer el suelo; las acciones presentes sólo desarrollan parte de esos máximos.</div>
+                  <div class="content-text">Los parámetros desarrollados C'd y φ'd representan la porción de cohesión y fricción efectiva que se alcanza bajo las acciones existentes.</div>
+                  <div class="content-text">A medida que aumentan las acciones (sobrecargas, sismo), C'd y φ'd se acercan a sus valores máximos C' y φ' hasta que puede ocurrir la falla.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=6157" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:42:37)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">12.3</span>
+                  <span class="subsection-title">Ejemplo analógico: componentes de peso y fuerzas en ensayo y talud</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En el talud, el peso de la masa por encima de la superficie genera componentes normal (que desarrolla resistencia) y tangencial (que genera cortante).</div>
+                  <div class="content-text">En el ensayo de corte directo se aplica una carga normal P y una fuerza lateral F; ambos generan esfuerzo normal y cortante en el plano.</div>
+                  <div class="content-text">Mientras la acción (componente tangencial o F) sea menor que la resistencia, sólo se desarrollan parcialmente C' y φ'; aumentando la acción se desarrollan más hasta el fallo.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=5819" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:36:59)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="13">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">13</span>
+              <span class="section-title">Expresión del factor de seguridad parcial y representación de acciones mediante parámetros desarrollados</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.1</span>
+                  <span class="subsection-title">Planteamiento matemático preliminar del factor de seguridad con parámetros máximos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La resistencia se expresa como C' más σ'·tan(φ'), donde C' y φ' son los parámetros máximos de resistencia al corte.</div>
+                  <div class="content-text">En el denominador del factor de seguridad se coloca el esfuerzo cortante actuante, el cual depende de las acciones sobre el talud.</div>
+                  <div class="content-text">Se propone expresar ese cortante actuante no directamente en función de las acciones, sino mediante parámetros desarrollados C'd y φ'd.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7102" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:58:22)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.2</span>
+                  <span class="subsection-title">Motivación para definir factores de seguridad parciales y su relación con C'd y φ'd</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Expresar el cortante actuante en función de parámetros desarrollados facilita la definición de factores parciales que cuantifican la contribución de cada parámetro.</div>
+                  <div class="content-text">Las acciones (peso propio, sobrecargas, sismo, infiltración) desarrollan parte de la cohesión y de la fricción; los parámetros desarrollados cuantifican ese efecto.</div>
+                  <div class="content-text">Esta formulación permite reordenar la expresión del factor de seguridad y preparar el terreno para definir factores parciales específicos.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7191" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:59:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">13.3</span>
+                  <span class="subsection-title">Preparación para métodos aplicables y continuación del desarrollo teórico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tras reordenar la expresión del factor de seguridad se introduce la definición y cálculo de factores de seguridad parciales.</div>
+                  <div class="content-text">Posteriormente se presentará el método de Schulman (superficie plana) para el caso de taludes finitos, y se remitirá el análisis de taludes infinitos a bibliografía.</div>
+                  <div class="content-text">El objetivo es que el modelo manual explique conceptualmente cómo los programas informáticos realizan cálculos más complejos.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7198" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:59:58)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="14">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">14</span>
+              <span class="section-title">Definición y aplicación de factores de seguridad parciales respecto a la cohesión</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.1</span>
+                  <span class="subsection-title">Concepto del factor de seguridad parcial sobre la cohesión y su relación con C' desarrollada</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se define el factor de seguridad parcial respecto a la cohesión como la relación entre C' prima, el valor máximo de cohesión efectiva disponible, y la cohesión efectiva desarrollada en la situación de diseño.</div>
+                  <div class="content-text">El valor máximo que puede tomar C' prima D es igual a C' prima, lo que implica que cuando C' prima D alcanza C' prima se ha desarrollado toda la cohesión posible en el suelo.</div>
+                  <div class="content-text">Cuando se alcanza ese límite en el momento de la falla, significa que el suelo ya no tiene capacidad adicional para ofrecer más cohesión y la resistencia cohesionada está totalmente aprovechada.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7204" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:04)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.2</span>
+                  <span class="subsection-title">Definición del factor de seguridad parcial respecto al ángulo de fricción y su expresión</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El factor de seguridad parcial respecto a la fricción se define mediante la relación entre tangente de phi prima y tangente de phi prima D, representando la reducción de la resistencia por fricción en diseño.</div>
+                  <div class="content-text">Formalmente se expresa como tan(phi') / tan(phi'D), indicando que la fricción disponible en diseño es una fracción de la fricción máxima o nominal.</div>
+                  <div class="content-text">Esta definición permite separar las contribuciones por cohesión y fricción en el análisis de estabilidad y aplicarles factores parciales distintos.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7251" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">14.3</span>
+                  <span class="subsection-title">Procedimiento para incorporar factores parciales en la ecuación de equilibrio de ruptura</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En la expresión de equilibrio donde aparece C' prima D, se reemplaza por C' prima dividido por el factor de seguridad parcial relativo a la cohesión para introducir la reducción de cohesión de diseño.</div>
+                  <div class="content-text">De igual manera, donde aparece tan(phi' D) se sustituye por tan(phi') dividido por el factor parcial respecto al ángulo de fricción para reflejar la fricción de diseño.</div>
+                  <div class="content-text">La parte restante de la expresión de equilibrio se mantiene sin cambios, logrando así incorporar los factores parciales en el cálculo del factor de seguridad global.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7277" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:01:17)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="15">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">15</span>
+              <span class="section-title">Planteamiento del factor de seguridad global y métodos de análisis de superficies de ruptura</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.1</span>
+                  <span class="subsection-title">Introducción al factor de seguridad global y aceptación de superficies de ruptura circulares y poligonales</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La verificación de la estabilidad de un talud se expresa comúnmente en términos de un factor de estabilidad o factor de seguridad obtenido mediante análisis matemático.</div>
+                  <div class="content-text">La mayoría de los análisis asumen superficies de ruptura de forma circular o poligonal, admitiéndose en un estado plano de deformaciones según el método utilizado.</div>
+                  <div class="content-text">La elección de la forma de la superficie de ruptura depende del método de cálculo y de la geometría del talud, buscando una representación razonable del modo de fallo.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7329" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:02:09)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.2</span>
+                  <span class="subsection-title">Requisitos del modelo de análisis y factores que deben considerarse para estabilidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El modelo de análisis debe tener en cuenta la geometría del talud, parámetros geológicos y geotécnicos, grietas de tensión y discontinuidades estructurales que afecten la estabilidad.</div>
+                  <div class="content-text">También debe considerar cargas dinámicas, efectos de flujo de agua, propiedades del suelo y cargas estáticas que influyen en las condiciones de equilibrio.</div>
+                  <div class="content-text">Estos factores permiten que el análisis refleje adecuadamente las condiciones reales y minimice sobreestimaciones que conduzcan a fallos no previstos.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7357" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:02:37)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">15.3</span>
+                  <span class="subsection-title">Ejemplo didáctico y observación de un desprendimiento por falta de cohesión en la grabación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">En la grabación se muestra un desprendimiento que se atribuye a falta de cohesión, evidenciando el tipo de fallo por pérdida de cohesión en materiales sueltos o rocosos.</div>
+                  <div class="content-text">Se menciona el desplazamiento de una morrena que cubre parte de la vía, ejemplificando la consecuencia práctica de una inestabilidad por traslación o pendiente fallida.</div>
+                  <div class="content-text">Este ejemplo refuerza la necesidad de evaluar cohesión y fricción junto con la geometría para prevenir afectaciones en infraestructuras adyacentes.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7415" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:03:35)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="16">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">16</span>
+              <span class="section-title">Consideraciones geomecánicas, discontinuidades y componentes geométricos del talud</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.1</span>
+                  <span class="subsection-title">Factores geomecánicos para el diseño de taludes: litología, estructura, agua y tronadura</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las condiciones geomecánicas clave incluyen la litología del material, la geología estructural y la presencia de agua que puede afectar las presiones intersticiales.</div>
+                  <div class="content-text">También se consideran los efectos de tronadura (blasting) y la geometría del talud en la estabilidad, ya que pueden inducir daños y fracturación de material.</div>
+                  <div class="content-text">Estas condiciones deben integrarse en el diseño para definir parámetros de resistencia y medidas de mitigación apropiadas.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7465" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:25)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.2</span>
+                  <span class="subsection-title">Tipos de discontinuidades: verticales, horizontales e inclinadas y su origen geológico</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las discontinuidades verticales se observan frecuentemente en formaciones volcánicas con disyunción columnar, que generan planos de debilidad verticales.</div>
+                  <div class="content-text">Las discontinuidades horizontales suelen aparecer en rocas sedimentarias formando planos de estratificación que favorecen deslizamientos por despegue.</div>
+                  <div class="content-text">Las discontinuidades inclinadas representan planos de debilidad que, según su orientación respecto al talud, pueden facilitar fallas por deslizamiento planar o rotacional.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7492" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:52)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">16.3</span>
+                  <span class="subsection-title">Componentes geométricos del talud: ángulo de banco, alturas y ancho de banco para estabilidad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">El diseño del talud considera el ángulo del talud, la altura del banco y el ancho del banco que influyen en la distribución de cargas y la estabilidad global.</div>
+                  <div class="content-text">Un ancho de banco adecuado permite distribuir cargas y reducir el ángulo de trabajo efectivo, mejorando la seguridad del talud durante explotación.</div>
+                  <div class="content-text">En operaciones se define un talud final optimizado para recuperación y estabilidad, considerando fases de explotación y configuración de bancos.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7532" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:05:32)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="17">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">17</span>
+              <span class="section-title">Diseño y planificación de tajos a cielo abierto: fases, parámetros operativos y ambientales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.1</span>
+                  <span class="subsection-title">Fases del proceso de diseño: exploración, conceptual y diseño final con modelos de yacimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La fase de exploración implica construir un modelo de yacimiento que incluya topografía, geología y parámetros geotécnicos relevantes.</div>
+                  <div class="content-text">La etapa conceptual evalúa esquemas alternativos de explotación, medios de transporte de mineral y material estéril, y la ubicación de instalaciones principales.</div>
+                  <div class="content-text">En la fase de diseño final se selecciona el esquema óptimo integrando criterios técnicos y económicos para establecer la geometría del tajo.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7597" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:37)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.2</span>
+                  <span class="subsection-title">Parámetros geométricos y operativos que condicionan el diseño de tajo abierto y equipos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Los parámetros geomorfológicos y estructurales del terreno definen dominios estables con ángulos de talud máximos admisibles para cada dominio estructural.</div>
+                  <div class="content-text">Los requerimientos operativos incluyen dimensiones necesarias para que la maquinaria trabaje con eficiencia y seguridad, como alturas de banco, anchuras y bermas.</div>
+                  <div class="content-text">La planificación debe asegurar pistas de acceso, áreas de trabajo y condiciones de seguridad operativa para mantener productividad y reducir riesgos.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7669" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:49)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">17.3</span>
+                  <span class="subsection-title">Consideraciones ambientales, económicas y control de calidad en la planificación de minas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Las consideraciones ambientales buscan ocultar vistas de huecos y escombreras, facilitar la restauración del terreno y disminuir impactos visuales y ecológicos.</div>
+                  <div class="content-text">Aspectos económicos clave incluyen la razón estéril/mineral y la determinación de una razón límite económica basada en ingresos, costos de producción y de desmonte.</div>
+                  <div class="content-text">El control y la prevención de calidad de los minerales, así como la rentabilidad mínima requerida, forman parte del diseño y planificación estratégica del proyecto.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7712" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:08:32)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="18">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">18</span>
+              <span class="section-title">Criterios para la selección de geometría de tajo final y variables económicas relevantes</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.1</span>
+                  <span class="subsection-title">Evaluación de esquemas alternativos y selección del mejor diseño de planta y procesos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">A menudo se consideran múltiples sistemas alternativos y ubicaciones de plantas, cuya selección influye en la estrategia económica y la capacidad de producción.</div>
+                  <div class="content-text">El tamaño y ubicación de chancadoras y plantas determinan la capacidad de proceso y afectan el flujo financiero del proyecto minero.</div>
+                  <div class="content-text">La elección final se basa en comparativas técnicas y económicas que integran costos unitarios y proyecciones de demanda del mineral.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7772" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:32)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.2</span>
+                  <span class="subsection-title">Variables importantes: razón estéril/mineral y criterio de estabilidad para establecer ángulo de talud</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La razón estéril/mineral mide la cantidad de material de ganga removido por unidad de mineral aprove­chable y puede variar durante la vida útil de la mina.</div>
+                  <div class="content-text">Un criterio técnico importante para determinar la razón estéril es la estabilidad y seguridad asociada al ángulo de talud alcanzable sin comprometer operaciones.</div>
+                  <div class="content-text">Este criterio se complementa con una determinación económica de una razón límite basada en ingresos y costos unitarios para asegurar la viabilidad del proyecto.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7827" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:27)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">18.3</span>
+                  <span class="subsection-title">Fórmula económica para razón límite y requerimientos de utilidad mínima en estudios</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">La razón límite económica se puede determinar mediante una relación que incluya ingreso por tonelada de mineral, costo de producción por tonelada y costo de desmonte o despeje por tonelada.</div>
+                  <div class="content-text">En algunos estudios se impone un requisito de utilidad mínima por tonelada para garantizar la rentabilidad mínima exigida por la explotación.</div>
+                  <div class="content-text">Estos parámetros económicos se integran con los criterios geotécnicos para definir la geometría final del tajo y la estrategia de explotación.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7851" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:10:51)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="19">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">19</span>
+              <span class="section-title">Observaciones finales, cierre de la sesión y difusión de materiales complementarios</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.1</span>
+                  <span class="subsection-title">Comentarios sobre la calidad de la grabación y finalización de la clase con anuncios administrativos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se comenta que la grabación tuvo intervenciones y se reconoce que partes quedaron cortadas, prometiendo mejoras para la siguiente clase.</div>
+                  <div class="content-text">El profesor anuncia la finalización de la sesión y se disculpa por el tiempo sobrepasado y las interrupciones en el video.</div>
+                  <div class="content-text">Se indica a los alumnos que en breve se compartirá la grabación de la sesión y el link de la asistencia por el chat para registro.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7913" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:53)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">19.2</span>
+                  <span class="subsection-title">Indicaciones para dudas, contactos y conclusión de la sesión con despedida</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Se recuerda a los estudiantes que ante dudas sobre los diplomados o temas generales pueden comunicarse a los números que aparecen en pantalla.</div>
+                  <div class="content-text">El profesor agradece la participación, desea buenas noches y se despide, dando por concluida la sesión oficial.</div>
+                  <div class="content-text">La comunicación final incluye la confirmación de envío de material y la disponibilidad para resolver preguntas posteriores.</div>
+                  <a href="https://www.youtube.com/watch?v=eoiAYgadZ6E&start=7979" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:12:59)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+  <span style="display: block; font-weight: bold;">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+  <span style="display: block; font-style: italic;">Material exclusivo para estudiantes de EDUMIN</span>
+  <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block;">https://www.edumin.pe/</a>
+</p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GEOMECÁNICA SUBTERRÁNEA Y SUPERFICIAL".toUpperCase();
+      const TITULO_CLASE = "CLASE 16: DISEÑO GEOTÉCNICO DE BANCOS Y TALUDES EN MINERÍA SUPERFICIAL - 1RA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>

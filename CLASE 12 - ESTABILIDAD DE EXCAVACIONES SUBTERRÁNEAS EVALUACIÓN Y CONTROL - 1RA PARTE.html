@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <style>
+      /* Estilos de balanceo de texto */
+      .header-content-box,
+      .header-compact-title,
+      .footer,
+      .section-title,
+      .subsection-title {
+        text-wrap: balance;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      :root {
+        /* Colores Principales del Diseño (Acentos y Degradados) */
+        /* ======================================================= */
+        --color-principal: #00beff; /* Cian Brillante para acentos, bordes y el inicio del degradado principal */
+        --color-secundario: #1e50cd; /* Azul Medio, parte final del degradado de acento */
+
+        /* Fondos Oscuros de la Interfaz */
+        /* ======================================================= */
+        --fondo-oscuro-claro: #002a52; /* Fondo de secciones y contenido */
+        --fondo-oscuro-fuerte: #001a33; /* Fondo del encabezado (header) y pie de página (footer) */
+        /* ======================================================= */
+        --fondo-oscuro-medio: #003366; /* Fondo de encabezados y cajas de contenido */
+        --fondo-borde-claro: #004080; /* Bordes ligeros y color de fondo al hacer hover en encabezados */
+        --fondo-sombra-azul-header: #0050a0; /* ¡NUEVO! Sombra en el header */
+
+        /* Colores de Texto y Fondo General del Body */
+        /* ======================================================= */
+        --texto-blanco-1: #ffffff; /* Blanco puro para títulos y texto en fondo muy oscuro */
+        --texto-claro-2: #e6e6e6; /* Texto principal y claro */
+        --texto-medio-3: #cccccc; /* Texto de contenido de item (un poco más tenue) */
+
+        /* ======================================================= */
+        --fondo-body-inicio: #99e5ff; /* Color de inicio del degradado de fondo del body */
+        --fondo-body-fin: #a5b9eb; /* Color de final del degradado de fondo del body */
+
+        /* Colores de Acento Específicos (YouTube, Búsqueda) */
+        /* ======================================================= */
+        --rojo-youtube-claro: #e60000;
+        --rojo-youtube-fuerte: #a30000;
+        --timestamp-youtube: #ffcccc;
+        --fondo-resaltado: #00c339; /* Verde para el fondo del texto buscado */
+
+        /* Bases RGB para Transparencias (RGBA) */
+        /* ======================================================= */
+        --sombra-rgb: 0, 0, 0; /* Negro puro: Usado para sombras generales y profundidad */
+        --acento-rgb: 0, 190, 255; /* Cian Brillante: Usado para brillos y sombras de acento */
+        --rojo-rgb: 230, 0, 0; /* Rojo Puro: Usado para sombras de enlaces de YouTube */
+        /* ======================================================= */
+        --gradient-principal: linear-gradient(135deg, var(--color-principal) 0%, var(--color-secundario) 100%);
+      }
+
+      body {
+        background: linear-gradient(135deg, var(--fondo-body-inicio) 0%, var(--fondo-body-fin) 100%);
+        line-height: 1.2;
+        scroll-behavior: smooth;
+      }
+
+      strong#tituloDiplomado {
+        font-weight: 900;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      @keyframes slideDownSutil {
+        0% {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header.animacion-inicial {
+        animation: slideDownSutil 0.4s ease-out 1;
+        animation-fill-mode: forwards;
+        will-change: transform, opacity;
+      }
+
+      .header {
+        position: relative;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        box-shadow: 0 5px 15px rgba(var(--sombra-rgb), 0.5);
+        text-align: center;
+        will-change: transform;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header-text-box {
+        display: grid;
+        gap: 10px;
+        word-break: break-word;
+        margin: 0 15px;
+      }
+
+      .header.compact {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: fixed;
+      }
+
+      .header-spacer {
+        display: none;
+        transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .header.compact + .header-spacer {
+        display: block;
+      }
+
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .header.compact .header-top {
+        display: none;
+      }
+
+      .logo {
+        width: 140px;
+        height: auto;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        vertical-align: middle;
+      }
+
+      .header.compact .logo {
+        width: 90px;
+        margin: 0 10px;
+      }
+
+      .header .logo.compact-logo {
+        display: none;
+      }
+
+      .header.compact .logo.compact-logo {
+        display: block;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 900;
+      }
+
+      .header.compact h1 {
+        font-size: 1rem;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+      }
+
+      .header-content-box {
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 20px 20px;
+        box-shadow: 0 8px 20px rgba(var(--acento-rgb), 0.6);
+        overflow: hidden;
+        margin-bottom: 15px;
+
+        opacity: 1;
+        transform: translateY(0);
+        will-change: transform;
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .header.compact .header-content-box {
+        opacity: 0;
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border: 0;
+        transform: translateY(-10px);
+      }
+
+      .header-content-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(var(--acento-rgb), 0.8);
+      }
+
+      .header-bottom-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header-second-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .header.compact .header-bottom-row {
+        flex-grow: 1;
+      }
+
+      .logo-and-title {
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+      .header.compact .logo-and-title {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .header.compact .header-bottom-row .logo-and-title {
+        will-change: transform;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        background: var(--gradient-principal);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        gap: 10px;
+      }
+
+      .header.compact .header-bottom-row .logo-and-title:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .header-compact-title {
+        display: none;
+        color: var(--texto-blanco-1);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 10px;
+        white-space: normal;
+      }
+
+      .header.compact .header-compact-title {
+        display: block;
+      }
+
+      .search-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 450px;
+        background-color: var(--fondo-oscuro-medio);
+        border: 2px solid var(--fondo-borde-claro);
+        border-radius: 30px;
+        box-shadow: 0 4px 10px rgba(var(--sombra-rgb), 0.25);
+        will-change: border-color, background-color;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          background-color 0.3s ease;
+      }
+
+      .search-bar:focus-within {
+        border-color: var(--fondo-sombra-azul-header);
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .clear-search {
+        cursor: pointer;
+        color: var(--texto-claro-2);
+        padding: 5px;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1;
+        display: none;
+        transition: color 0.2s ease;
+        transform: scale(1.5);
+      }
+
+      .clear-search:hover {
+        color: var(--texto-blanco-1);
+      }
+
+      .search-bar input {
+        flex-grow: 1;
+        padding: 10px 18px;
+        font-weight: 400;
+        font-size: 1rem;
+        color: var(--texto-claro-2);
+        background-color: transparent;
+        border: none;
+        outline: none;
+        min-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .header.compact .search-bar input {
+        padding: 10px 20px;
+      }
+
+      .search-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .action-button {
+        background: var(--gradient-principal);
+        border: none;
+        color: var(--texto-blanco-1);
+        padding: 8px 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        will-change: transform;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(var(--acento-rgb), 0.4);
+        max-width: 150px;
+        white-space: normal;
+      }
+
+      .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(var(--acento-rgb), 0.5);
+      }
+
+      .search-bar .action-button {
+        margin: 5px;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      @keyframes fadeInUpContent {
+        0% {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .mind-map {
+        transition: margin-top 0.4s ease;
+        margin: 50px 0;
+      }
+
+      .mind-map.animacion-contenido {
+        animation: fadeInUpContent 0.4s ease-out 1 forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+
+      .section {
+        margin-bottom: 20px;
+        background-color: var(--fondo-oscuro-claro);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-oscuro-medio);
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(var(--sombra-rgb), 0.25);
+        transition: border-color 0.3s ease;
+      }
+
+      .section-header {
+        padding: 20px;
+        background-color: var(--fondo-oscuro-medio);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .section-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 15px;
+      }
+
+      .toggle-icon {
+        font-size: 1.2rem;
+        color: var(--texto-claro-2);
+        will-change: transform;
+        transition: transform 0.3s ease;
+      }
+
+      .section.active > .section-header .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .section-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-in;
+      }
+
+      .section.active .section-content {
+        max-height: fit-content;
+        padding-bottom: 10px;
+        opacity: 1;
+      }
+
+      .subsection {
+        margin: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border: 2px solid var(--fondo-borde-claro);
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .subsection:hover {
+        border-color: var(--fondo-sombra-azul-header);
+      }
+
+      .subsection:hover .subsection-header {
+        background-color: var(--fondo-sombra-azul-header);
+      }
+
+      .section:hover {
+        border-color: var(--fondo-borde-claro);
+      }
+
+      .section:hover .section-header {
+        background-color: var(--fondo-borde-claro);
+      }
+
+      .subsection-header {
+        padding: 15px;
+        background-color: var(--fondo-borde-claro);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        will-change: background-color;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .subsection-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--texto-claro-2);
+        margin-right: 10px;
+      }
+
+      .subsection-number {
+        background: var(--gradient-principal);
+        color: var(--texto-blanco-1);
+        padding: 4px 10px;
+        border-radius: 30px;
+        font-size: 15px;
+        font-weight: 700;
+        margin-right: 12px;
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        background-color: var(--fondo-oscuro-claro);
+        opacity: 0;
+        transition:
+          max-height 0.5s ease-out,
+          opacity 0.3s ease-in;
+      }
+
+      .subsection.active .subsection-content {
+        max-height: fit-content;
+        padding: 15px;
+        opacity: 1;
+      }
+
+      .subsection.active .toggle-icon {
+        transform: rotate(180deg);
+      }
+
+      .content-item {
+        margin-bottom: 10px;
+        padding: 15px;
+        background-color: var(--fondo-oscuro-medio);
+        border-radius: 12px;
+        border-left: 4px solid var(--color-principal);
+        box-shadow: 0 1px 5px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .content-text {
+        color: var(--texto-medio-3);
+        margin-bottom: 5px;
+        line-height: 1.4;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        padding-left: 15px;
+      }
+
+      .content-text::before {
+        content: "•";
+        color: var(--color-principal);
+        font-weight: 700;
+        display: inline-block;
+        position: absolute;
+        left: 0px;
+      }
+
+      .youtube-link {
+        display: inline-block;
+        padding: 10px 18px;
+        background: linear-gradient(135deg, var(--rojo-youtube-claro) 0%, var(--rojo-youtube-fuerte) 100%);
+        color: var(--texto-blanco-1);
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1rem;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+        box-shadow: 0 2px 5px rgba(var(--rojo-rgb), 0.4);
+        will-change: transform;
+      }
+
+      .youtube-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 7.5px rgba(var(--rojo-rgb), 0.5);
+        will-change: transform;
+      }
+
+      .timestamp {
+        color: var(--timestamp-youtube);
+        font-size: 0.85rem;
+        margin-left: 10px;
+        font-weight: 400;
+      }
+
+      .highlight {
+        background-color: var(--fondo-resaltado);
+        color: var(--texto-blanco-1);
+        font-weight: 700;
+        padding: 4px;
+        border-radius: 6px;
+      }
+
+      .footer {
+        padding: 30px;
+        background: linear-gradient(135deg, var(--fondo-oscuro-fuerte) 0%, var(--fondo-oscuro-claro) 100%);
+        border-top: 1px solid var(--fondo-oscuro-medio);
+        text-align: center;
+        box-shadow: 0 -2px 10px rgba(var(--sombra-rgb), 0.25);
+      }
+
+      .footer-text {
+        color: var(--texto-claro-2);
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .footer-logo {
+        width: 140px;
+        height: auto;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .header-top {
+          flex-direction: column;
+        }
+
+        .logo {
+          margin: 0;
+        }
+
+        .header-text-box {
+          margin: 0;
+        }
+
+        .header h1 {
+          font-size: 1.5rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .header.compact .header-bottom-row .logo-and-title {
+          gap: 5px;
+        }
+        .logo,
+        .footer-logo {
+          width: 105px;
+        }
+
+        .header.compact .header-bottom-row {
+          flex-direction: column;
+        }
+
+        .header.compact .header-compact-title {
+          margin: 0 5px;
+          font-size: 0.8rem;
+        }
+
+        .header.compact .logo.compact-logo {
+          width: 65px;
+          margin: 5px;
+        }
+
+        .action-button,
+        .search-bar input,
+        .clear-search {
+          font-size: 0.9rem;
+        }
+
+        .section-header {
+          padding: 15px;
+        }
+
+        .header.compact .controls {
+          flex-direction: row;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .subsection-title {
+          font-size: 1rem;
+        }
+        .section-number,
+        .subsection-number {
+          font-size: 13px;
+        }
+
+        .content-text {
+          font-size: 0.9rem;
+        }
+
+        .youtube-link {
+          font-size: 0.8rem;
+        }
+
+        .timestamp {
+          font-size: 0.75rem;
+        }
+
+        .header.compact .action-button {
+          padding: 6px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header animacion-inicial">
+      <div class="header-content-box">
+        <div class="header-top">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo" />
+          </a>
+          <div class="header-text-box">
+            <h1>
+              <div>DIPLOMADO DE ALTA ESPECIALIZACIÓN EN</div>
+              <strong id="tituloDiplomado" style="display: block"></strong>
+            </h1>
+            <p id="tituloPrincipal"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-bottom-row">
+        <div class="logo-and-title">
+          <a href="https://www.edumin.pe/" target="_blank">
+            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="logo compact-logo" />
+          </a>
+          <span class="header-compact-title" id="tituloCompacto"></span>
+        </div>
+        <div class="header-second-row">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar en el resumen interactivo…" autocomplete="off" />
+            <div class="search-actions">
+              <span class="clear-search" onclick="clearSearch()">&times;</span>
+              <button class="action-button" onclick="searchContent()">Buscar</button>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="action-button" onclick="expandAll()">Mostrar todo</button>
+            <button class="action-button" onclick="collapseAll()">Colapsar todo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-spacer"></div>
+
+    <div class="container">
+      <div class="mind-map animacion-contenido" id="mindMap">
+        <div class="section" data-section="1">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">1</span>
+              <span class="section-title">Introducción y enfoque del curso</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.1</span>
+                  <span class="subsection-title">Propósito y metodología</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Presentación del curso y agradecimientos al comienzo: Contexto docente: sesiones en vivo y recursos (menciones de suscripciones y pausas). Enfoque: correlación empírica entre comportamiento rocoso y modelos constitutivos.</div>
+                  <div class="content-text">Importancia de modelos empíricos y deductivo/inductivo: Fórmulas como Moore-Coulomb, Hoek-Brown y relaciones logarítmicas (Q de Barton vs RMR). Uso práctico: aproximaciones gráficas y matemáticas para análisis eficientes.</div>
+                  <div class="content-text">Herramientas y demostraciones prácticas previstas: Uso básico de software RockScience/DIGS para interpretar acumulaciones de juntas y fallas. Sugerencia de instalación de versiones de prueba y disponibilidad de manuales y ejemplos.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=396" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:06:36)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">1.2</span>
+                  <span class="subsection-title">Síntesis aplicada y próximos pasos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Resumen operativo: Lectura estereográfica, identificación de familias y chequeos cinemáticos son herramientas clave para diagnóstico rápido. Integrar orientación, buzamiento y parámetros físicos (cohesión, fricción, persistencia, agua) para diseñar sostenimiento y controles.</div>
+                  <div class="content-text">Preparación para la clase siguiente y tarea propuesta: Demostración práctica con RockScience/DIGS: interpretación de gráficos de acumulaciones y determinación de probabilidades de falla. Pregunta para la siguiente sesión: por qué y cuándo usar Hoek-Brown o Mohr-Coulomb; analizar situaciones y circunstancias de aplicación más allá de reglas simples.</div>
+                  <div class="content-text">Organización y recursos: Envío de grabación y material complementario; recordatorio de próxima clase (viernes 07:30) y canales de contacto para dudas.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=7789" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:09:49)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="2">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">2</span>
+              <span class="section-title">Fundamentos de fallas y comportamiento del macizo rocoso</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.1</span>
+                  <span class="subsection-title">Naturaleza de las fallas y efectos de la operación minera</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Origen de las fallas y su impacto en estructuras geológicas: Predominantemente naturales; alteración por labores mineras modifica condiciones iniciales. Efectos sobre estabilidad estática y pseudoestática, y sobre factores de seguridad.</div>
+                  <div class="content-text">Escala de análisis y representación por bloques: Análisis por bloques en lugar de partículas para simplificar y permitir derivadas/integrales. Excavaciones subterráneas pequeñas (ej. ~5 m) y susceptibilidad de techos y astiales.</div>
+                  <div class="content-text">Riesgo y seguridad en labores subterráneas: Aunque los desprendimientos sean de volumen limitado, pueden causar lesiones, pérdida de vidas y daños a equipos. Estadística histórica: cerca del 39% de accidentes en grandes minas están asociados a caída de rocas; junto con gaseamiento suman alrededor de dos tercios de los accidentes. Mejora en prácticas, sostenimiento y automatización ha reducido la accidentabilidad, pero pérdidas económicas y humanas siguen siendo críticas.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=777" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:12:57)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">2.2</span>
+                  <span class="subsection-title">Mecanismos de movimiento y condiciones que favorecen desprendimientos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Tipos de movimiento observados: deslizamiento, flujo y desprendimiento: Deslizamiento: genera cortes (planar o circular). Flujo: comportamiento de suelo que pasa a forma más fluida o más sólida según condiciones. Desprendimiento: liberación de bloques por gravedad o intervención humana.</div>
+                  <div class="content-text">Condiciones favorecedoras de desprendimiento: Presencia y alta persistencia de discontinuidades; orientación coincidente con excavación. Baja cohesión entre superficies, reducción de fricción por agua/arcillas/alteración. Vibraciones por voladura o sismo que liberan energía acumulada.</div>
+                  <div class="content-text">Factores que controlan el movimiento: Orientación y buzamiento de la falla, resistencia al corte del material intermedio (cohesión, μ). Presión de poros y drenaje; presencia de agua reduce fricción y puede transformar mecanismos (planar → circular). Acciones externas: voladuras, sismos y cambios operativos que liberan caras y modifican acoplamientos.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=1286" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:21:26)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="3">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">3</span>
+              <span class="section-title">Estereogramas: lectura y uso en análisis</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.1</span>
+                  <span class="subsection-title">Estructura y elementos de un estereograma</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Componentes principales: círculo externo, graduación angular y circunferencias concéntricas: Perímetro marca azimuts (0–360°); radios concéntricos marcan buzamientos 0–90°. Guías radiales y diametrales para localizar polos y buzamientos.</div>
+                  <div class="content-text">Símbolos y leyenda (colores y puntos): Planos y superficies se dibujan como grandes círculos; polos marcados en punto que indica dirección de buzamiento. Colores: ejemplo rojo = plano del talud, violeta = cara superior real; puntos azules/verdes = polos de discontinuidades o superficies de deslizamiento.</div>
+                  <div class="content-text">Límites de la representación estereográfica: Representa únicamente orientación (DIG/DIG Direction) y buzamiento; deja de lado persistencia, espesor y continuidad física que deben incorporarse luego en análisis y software.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=1528" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:25:28)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">3.2</span>
+                  <span class="subsection-title">Procedimiento práctico para interpretar estereogramas</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Pasos para análisis estereográfico orientado a campo: Orientar el gráfico al norte; identificar azimut en perímetro; medir buzamiento por distancia hasta el centro. Leer cada discontinuidad dibujada como gran círculo y anotar su polo para chequeo cinemático; contar arco diametral desde 0 hasta el valor de buzamiento.</div>
+                  <div class="content-text">Identificación de familias y acumulaciones: Si varios polos comparten DIG y DIG Direction similar se concentran formando familias; estas familias son el objeto principal del análisis. Software agrupa por similitud; las fallas de gran persistencia deben ser indicadas explícitamente para su reconocimiento.</div>
+                  <div class="content-text">Errores y conversiones a evitar: Convertir correctamente entre azimut y orientación (90° de diferencia entre azimut y orientación del polo); usar conteo horario. Verificar coherencia entre datos de campo y representación; evitar datos fuera de la gráfica.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=2471" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:41:11)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="4">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">4</span>
+              <span class="section-title">Tipos de fallas y pruebas cinemáticas</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.1</span>
+                  <span class="subsection-title">Falla planar y su evaluación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Concepto y detección en estereogramas: Falla planar: superficie que corta y facilita deslizamiento; se evalúa identificando polos y su relación con la dirección del talud. Lectura: contar intersecciones de la curva con círculos concéntricos para determinar buzamiento.</div>
+                  <div class="content-text">Parámetros a medir y verificar en campo: Medición de inclinación de discontinuidades, fricción de planos y relación polo P vs curva de fricción. Importancia de datos de campo fiables; modelos sólo indican probabilidad si se alimentan correctamente.</div>
+                  <div class="content-text">Factores condicionantes y control: Persistencia, orientación respecto a ángulo de caída y peso efectivo (componente que impulsa: B·cosθ) frente a resistencia por rozamiento (normal·μ). Medidas de control: reducción del ángulo de talud, drenaje, canales de coronación, geomembranas y sistemas de disipación para controlar agua y presión de poros.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=2631" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:43:51)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.2</span>
+                  <span class="subsection-title">Falla en cuña y otros mecanismos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Falla en cuña: presencia de dos o más discontinuidades que generan una cuña susceptible de movimiento: Identificación combinada de planos y comprobación geométrica de cuña; falla en líneas de intersección que actúan como puntos débiles.</div>
+                  <div class="content-text">Factores críticos y diferencias con falla planar: No requieren gran persistencia; importancia de ángulos de intersección (formas agudas entre planos) y reducción de fricción por agua o rellenos. Volúmenes típicamente menores que fallas planares; control mediante identificación y sostenimiento puntual.</div>
+                  <div class="content-text">Otras fallas y movimientos citados: Falla por vuelco (toppling): bloques delgados inclinados hacia la excavación; puede ser bloqueado o progresivo. Fallas circulares/rotacionales: típicas en materiales alterados o suelos, involucran grandes volúmenes y análisis por momentos (no sólo fuerzas).</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=2704" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:45:04)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">4.3</span>
+                  <span class="subsection-title">Integración de estereogramas con planos de corte y representación práctica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Transferencia de datos de cortes y planos a la gráfica estereográfica: Identificar dirección de minado como referencia y representar junto con rumbo y buzamiento; acumular datos para detectar concentraciones y familias críticas.</div>
+                  <div class="content-text">Interpretación espacial y decisiones de diseño: Zonas base, piso y crítica en el estereograma indican sectores donde posibles desprendimientos afectan techo o infraestructura. Uso de resultados estereográficos como entrada para chequeos cinemáticos, selección de sostenimiento y modelación en RockScience/DIGS.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=2780" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(00:46:20)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="5">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">5</span>
+              <span class="section-title">Mecanismos rotacionales y análisis de estabilidad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.1</span>
+                  <span class="subsection-title">Movimientos circulares y teoría básica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Causa y descripción de superficies rotacionales: Superficie de falla en arco circular con desplazamiento rotacional; frecuente en rocas alteradas, materiales arcillosos y suelos residuales. Involucran grandes volúmenes y el agua juega un papel principal en reducir cohesión y fricción.</div>
+                  <div class="content-text">Enfoque de análisis: En circulares se analizan momentos respecto a centros discretos y se busca el punto de falla más crítico entre múltiples posibles. Software determina varios centros candidatas y evalúa cuál genera el menor factor de seguridad.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=4321" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:12:01)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">5.2</span>
+                  <span class="subsection-title">Bloques, fuerzas y momentos en taludes</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Modelado por bloques y equilibrio de fuerzas: Descomposición del talud en bloques elementales para analizar peso, fuerza normal y rozamiento en cada uno. Para el desencadenamiento se compara fuerza motriz (componente del peso) con resistencia por rozamiento; en rotacionales se pasa a análisis por momentos.</div>
+                  <div class="content-text">Conceptos claves para volcamiento y progresión: FDE (fuerza motriz) vs FDU (resistencia por rozamiento); cuando FDE>FDU aparece una fuerza de empuje que se disipa hacia bloques adyacentes. En vuelco progresivo un bloque falla y desencadena sucesivos fallos en cadena; en vuelco bloqueado la rotación se detiene por fricción o enclavamientos.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=6390" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:46:30)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="6">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">6</span>
+              <span class="section-title">Efectos operativos, ejemplos y control</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.1</span>
+                  <span class="subsection-title">Interacción operación-fallas y ejemplos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Influencia del laboreo minero en la orientación y búzamiento de caras: El laboreo puede seguir un azimut constante pero variar en buzamiento por seguimiento geológico y métodos de hundimiento. Diferenciación de caras superiores e inferiores por forma del tajo y hundimiento aplicado.</div>
+                  <div class="content-text">Ejemplos y casos reales: Caso Brocal: falla inicial planar que acumuló material y desencadenó una ruptura circular secundaria; lluvias y persistencia contribuyeron; resultó en víctimas y cambios de diseño. Proyectos civiles (p. ej. túneles en zonas costeras) muestran que suelos compactados pueden comportarse como rocas, requiriendo cimbras y reconsideración de factores de seguridad.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=3904" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:05:04)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">6.2</span>
+                  <span class="subsection-title">Consecuencias y estrategias de control</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Consecuencias de fallas masivas: Deslizamientos masivos, pérdidas humanas y de maquinaria, afectación de diseños operativos.</div>
+                  <div class="content-text">Medidas de control preventivas y de mitigación: Reducción del ángulo de talud para mejorar factor de seguridad. Instalación temprana de sostenimiento en excavaciones subterráneas y monitoreo de convergencias y microfisuras. Drenajes, canales de coronación, geomembranas y sistemas de separación hidrogeológica para controlar infiltración y presión de poros. Control de vibraciones (voladuras, sismos) y uso de equipos automatizados para reducir exposición humana en zonas críticas.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=5672" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:34:32)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="7">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">7</span>
+              <span class="section-title">Comportamiento diferencial de suelos y casos especiales</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.1</span>
+                  <span class="subsection-title">Suelos compactados, pandeo de estratos y comportamiento inesperado</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Diferencia suelo vs macizo rocoso: Suelos arenosos y arcillosos tienden a compactarse; en algunos casos se comportan como rocas y generan necesidad de cimbras. Ejemplo: proyectos civiles donde se esperaba comportamiento fluido pero se obtuvo comportamiento sólido con consecuencias operativas.</div>
+                  <div class="content-text">Pandeo de estratos y formación de planchones: Estratificación puede producir cuñas o planchones; pandeo y formación de cuñas afectan estabilidad en minería y obras civiles. Evaluación adecuada y factores de seguridad conservadores (estándares internacionales suelen recomendar Fs ≈ 1.5) para evitar fallos en el límite.</div>
+                  <div class="content-text">Observaciones sobre pandeo y cáscaras (02:00:01): Formación de cáscaras en paredes por pandeo en zonas de alta presión y deformación por temperatura. Cáscaras pequeñas controlables con pernos y enmallado; cáscaras de gran dimensión pueden almacenar energía acumulada y expulsar bloques lateralmente. Tendencia de caída desde costados más que techos en estos casos; asociado a zonas con deformación previa intensa.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=5790" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:36:30)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">7.2</span>
+                  <span class="subsection-title">Medidas de control para suelos y estratos</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Interpretación geomecánica rigurosa, implementación de cimbras y sostenimiento cuando el factor de seguridad está próximo a 1–1.1: Monitoreo y adaptar criterios según observaciones de campo y comportamiento real. Uso de sensores y piezómetros para evaluar presiones y prever transformaciones de comportamiento.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=5790" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:36:30)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="8">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">8</span>
+              <span class="section-title">Excavaciones subterráneas: caída de techo y sostenimiento</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.1</span>
+                  <span class="subsection-title">Desprendimiento de techos y autosostenimiento</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Origen y características de caída de techos: Común en rocas muy fracturadas o con baja cohesión; asociado a ausencia de refuerzo inicial y a tiempo limitado de autosostenimiento del macizo. Riesgo creciente con el tiempo si no se instala sostenimiento adecuado.</div>
+                  <div class="content-text">Controles y monitoreo: Instalación temprana de sostenimiento (mallas, pernos, shotcrete), monitoreo de convergencias y microfracturas. Control de vibraciones y planificación de tiempo de entrada según capacidad de autosostenimiento.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=7066" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:57:46)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">8.2</span>
+                  <span class="subsection-title">Consideraciones prácticas de seguridad y criterio de máximo riesgo</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Principio de diseño bajo incertidumbre: Si no se conoce comportamiento exacto, adoptar criterio de máximo riesgo y diseñar medidas conservadoras. Planificación operativa: evitar exposición innecesaria, contratar transporte seguro y emplear protocolos que reduzcan tránsito en zonas peligrosas.</div>
+                  <div class="content-text">Importancia humana y económica: Pérdida de vidas no tiene equivalencia monetaria; pérdida de equipos implica grandes costos; ambos requieren priorizar la seguridad en decisiones de diseño y operación.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=5085" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(01:24:45)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="9">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">9</span>
+              <span class="section-title">Mecanismos adicionales: spalling, estallido y fluencia</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.1</span>
+                  <span class="subsection-title">Spalling y estallido de roca</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Spalling: deterioro progresivo por liberación de deformación de esfuerzos: Ocurre en excavaciones profundas con altas tensiones compresivas o en rocas muy débiles que se deforman con facilidad. Evolución temporal: inicio sin problemas visibles, deformación progresiva que llega a impedir tránsito y requiere limpieza por voladuras.</div>
+                  <div class="content-text">Estallido de roca: liberación brusca de energía elástica: Sucede cuando la roca no puede deformarse pese a aplicarse esfuerzo; la energía acumulada sale por una cara libre al realizar una excavación. Frecuente a grandes profundidades (>500 m) y asociado a altas tensiones internas; produce fragmentación violenta y riesgo para personal y equipos.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=7210" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:00:10)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">9.2</span>
+                  <span class="subsection-title">Fluencia y deformación plástica</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Fluencia en macizos dúctiles: Ocurre en rocas con comportamiento plástico donde la rotura no es violenta sino progresiva. Transformación lenta del medio que provoca deformaciones permanentes y pérdida gradual de capacidad portante.</div>
+                  <div class="content-text">Relevancia de la tipología de roca: No todos los materiales presentan comportamiento plástico; la identificación mineralógica y mecánica es clave para anticipar fluencia. Monitoreo continuo necesario para detectar bolsón de fluencia y cambios en condiciones de borde.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=7489" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:04:49)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="10">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">10</span>
+              <span class="section-title">Fallas por socavación, sobre-excavación y propagación progresiva</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.1</span>
+                  <span class="subsection-title">Socavación y sobre-excavación</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Definición y contextos habituales: Pérdida del soporte basal por erosión o excavación excesiva al pie de talud; común en taludes fluviales, costeros y minas a cielo abierto. Casos reales: accidente fatal en Cerro Verde (2017) relacionado con sobre-excavación y prácticas inadecuadas.</div>
+                  <div class="content-text">Factores agravantes en minería superficial: Intervenciones externas no consideradas (tránsito de camiones de gran tonelaje), ausencia de zonas de apoyo y falta de doble talud en zonas críticas.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=7579" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:06:19)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">10.2</span>
+                  <span class="subsection-title">Colapso progresivo y fallamiento inducido por agua</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Colapso progresivo por propagación lenta: Ocurre en zonas con fallamiento continuo y familias de juntas; la rotura puede propagarse paulatinamente hasta generar colapso general.</div>
+                  <div class="content-text">Fallas inducidas por presión de agua: Presiones intersticiales elevadas y acumulaciones subterráneas (bolsonas) son impredecibles y requieren estudios hidrológicos detallados. Instrumentación recomendada: piezómetros, sensores, extensómetros para modelar predictibilidad y detectar zonas críticas.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=7664" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:07:44)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-section="11">
+          <div class="section-header" onclick="toggleSection(this)">
+            <div style="display: flex; align-items: center">
+              <span class="section-number">11</span>
+              <span class="section-title">Análisis de estabilidad y factor de seguridad</span>
+            </div>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="section-content">
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.1</span>
+                  <span class="subsection-title">Definición y cálculo básico del factor de seguridad</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Concepto general: Factor de seguridad (Fs) = resistencia disponible / fuerzas que actúan; distingue análisis estático y pseudoestático (con coeficiente sísmico).</div>
+                  <div class="content-text">Ejemplo numérico y significado: Si límite de resistencia = 500 t y fuerzas actuantes = 300 t, Fs ≈ 1.6 (seguro); Fs = 1 indica límite; Fs < 1 indica falla inminente.</div>
+                  <div class="content-text">Parámetros que determinan resistencia: Cohesión, ángulo de rozamiento, fuerza normal y geometría del talud; mediciones de campo y ensayos son fundamentales para valores confiables.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=7888" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:11:28)</span> </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header" onclick="toggleSubsection(this)">
+                <div style="display: flex; align-items: center">
+                  <span class="subsection-number">11.2</span>
+                  <span class="subsection-title">Fuerzas, descomposición y límites para fallas planares y circulares</span>
+                </div>
+                <span class="toggle-icon">▼</span>
+              </div>
+              <div class="subsection-content">
+                <div class="content-item">
+                  <div class="content-text">Análisis de fuerzas en falla planar: Competencia entre fuerza de rozamiento (Fru = Fn·μ) y componente paralela del peso; descomposición del peso en componentes paralela y perpendicular al plano. Límite de equilibrio cuando fuerza de rozamiento = componente paralela; incorporación de cohesión modifica el límite.</div>
+                  <div class="content-text">Análisis por momentos en fallas circulares: En rotacionales se analizan momentos respecto a centros de giro y se discretiza el medio en bloques pequeños; uso de integrales y derivadas para evaluar estabilidad. Cada tipo de falla requiere modelo analítico distinto; aplicación práctica en software para hallar Fs crítico.</div>
+                  <a href="https://www.youtube.com/watch?v=nFyVrOeLZM0&start=8074" class="youtube-link" target="_blank"> Ver en YouTube <span class="timestamp">(02:14:34)</span> </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <a href="https://www.edumin.pe/" target="_blank">
+        <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/LOGO%20BLANCO%20CANVA-mIKMypQ452RzmXVMUadb6mnvPaejXD.png" alt="EDUMIN Logo" class="footer-logo" />
+      </a>
+      <p class="footer-text">
+        <span style="display: block; font-weight: bold">Contenido desarrollado por EDUMIN - Centro de Capacitación Especializado en Minería, Industria y Negocios</span>
+        <span style="display: block; font-style: italic">Material exclusivo para estudiantes de EDUMIN</span>
+        <a href="https://www.edumin.pe/" target="_blank" style="color: var(--color-principal); text-decoration: none; display: block">https://www.edumin.pe/</a>
+      </p>
+    </div>
+
+    <script>
+      const TITULO_DIPLOMADO = "GEOMECÁNICA SUBTERRÁNEA Y SUPERFICIAL".toUpperCase();
+      const TITULO_CLASE = "CLASE 12: ESTABILIDAD DE EXCAVACIONES SUBTERRÁNEAS: EVALUACIÓN Y CONTROL - 1rA PARTE".toUpperCase();
+
+      const elementoDiplomado = document.getElementById("tituloDiplomado");
+      if (elementoDiplomado) {
+        elementoDiplomado.innerText = TITULO_DIPLOMADO;
+      }
+
+      document.title = TITULO_CLASE;
+      const tituloPrincipal = document.getElementById("tituloPrincipal");
+      if (tituloPrincipal) {
+        tituloPrincipal.innerText = TITULO_CLASE;
+      }
+
+      const tituloCompacto = document.getElementById("tituloCompacto");
+      if (tituloCompacto) {
+        tituloCompacto.innerText = TITULO_CLASE;
+      }
+
+      function toggleSection(element) {
+        const section = element.closest(".section");
+        const wasActive = section.classList.contains("active");
+
+        section.classList.toggle("active");
+
+        if (wasActive) {
+          const subsections = section.querySelectorAll(".subsection");
+          subsections.forEach((subsection) => {
+            subsection.classList.remove("active");
+          });
+        }
+      }
+
+      function toggleSubsection(element) {
+        const subsection = element.closest(".subsection");
+        subsection.classList.toggle("active");
+      }
+
+      function expandAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.add("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.add("active");
+        });
+      }
+
+      function collapseAll() {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        const subsections = document.querySelectorAll(".subsection");
+        subsections.forEach((subsection) => {
+          subsection.classList.remove("active");
+        });
+      }
+
+      function debounce(func, delay) {
+        let timeout;
+        return function (...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func.apply(this, args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, delay);
+        };
+      }
+
+      function clearSearch() {
+        const searchInput = document.getElementById("searchInput");
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        searchInput.value = "";
+        clearBtn.style.display = "none";
+        searchContent();
+        searchInput.focus();
+      }
+
+      const createDiacriticInsensitiveRegex = (term) => {
+        const charMap = {
+          a: "[aáAÁ]",
+          e: "[eéEÉ]",
+          i: "[iíIÍ]",
+          o: "[oóOÓ]",
+          u: "[uúUÚ]",
+        };
+
+        const regexString = term
+          .split("")
+          .map((char) => {
+            const lowerChar = char.toLowerCase();
+            return charMap[lowerChar] || char;
+          })
+          .join("");
+
+        return new RegExp(`(${regexString})`, "gi");
+      };
+
+      function searchContent() {
+        const inputElement = document.getElementById("searchInput");
+        const searchTerm = inputElement.value.trim();
+
+        const searchableElements = document.querySelectorAll(".content-text, .section-title, .subsection-title");
+        let found = false;
+        let firstMatchElement = null;
+
+        document.querySelectorAll(".section.active").forEach((el) => el.classList.remove("active"));
+        document.querySelectorAll(".subsection.active").forEach((el) => el.classList.remove("active"));
+        searchableElements.forEach((element) => {
+          element.innerHTML = element.getAttribute("data-original-text") || element.textContent;
+        });
+
+        if (searchTerm.length < 3) {
+          return;
+        }
+
+        const searchRegex = createDiacriticInsensitiveRegex(searchTerm);
+
+        searchableElements.forEach((element) => {
+          const originalText = element.getAttribute("data-original-text") || element.textContent;
+
+          if (searchRegex.test(originalText)) {
+            found = true;
+
+            element.innerHTML = originalText.replace(searchRegex, `<span class="highlight">$1</span>`);
+
+            const subsection = element.closest(".subsection");
+            if (subsection) {
+              subsection.classList.add("active");
+              subsection.closest(".section")?.classList.add("active");
+            } else if (element.classList.contains("section-title")) {
+              element.closest(".section")?.classList.add("active");
+            }
+
+            if (!firstMatchElement) {
+              firstMatchElement = element;
+            }
+          }
+        });
+
+        if (firstMatchElement) {
+          requestAnimationFrame(() => {
+            firstMatchElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          });
+        } else if (searchTerm.length >= 3) {
+          alert("No se encontraron resultados para: " + searchTerm);
+        }
+      }
+
+      const debouncedSearch = debounce(searchContent, 300);
+
+      document.getElementById("searchInput").addEventListener("input", function () {
+        const clearBtn = document.querySelector(".search-actions .clear-search");
+        clearBtn.style.display = this.value.length > 0 ? "block" : "none";
+        debouncedSearch();
+      });
+
+      document.getElementById("searchInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          clearTimeout(this._timeoutId);
+          searchContent();
+        }
+      });
+
+      // --- Lógica del Header Compacto ---
+      const header = document.querySelector(".header");
+      const headerSpacer = document.querySelector(".header-spacer");
+      let initialHeaderHeight = 0; // Altura del header original
+      let compactHeaderHeight = 0; // Altura del header en modo compacto
+      let scrollTriggerPoint = 0; // Punto de scroll para activar el cambio
+
+      function handleHeaderState() {
+        const scrollY = window.scrollY || document.documentElement.scrollTop;
+
+        if (scrollY > scrollTriggerPoint) {
+          if (!header.classList.contains("compact")) {
+            header.classList.add("compact");
+            headerSpacer.style.height = `${initialHeaderHeight}px`;
+          }
+        } else {
+          if (header.classList.contains("compact")) {
+            header.classList.remove("compact");
+            headerSpacer.style.height = "0px";
+          }
+        }
+      }
+
+      function initializeHeader() {
+        initialHeaderHeight = header.offsetHeight;
+        const headerClone = header.cloneNode(true);
+        headerClone.classList.add("compact");
+        headerClone.style.visibility = "hidden";
+        headerClone.style.position = "absolute";
+        document.body.appendChild(headerClone);
+        compactHeaderHeight = headerClone.offsetHeight;
+        document.body.removeChild(headerClone);
+
+        scrollTriggerPoint = initialHeaderHeight - compactHeaderHeight;
+      }
+
+      document.addEventListener("DOMContentLoaded", initializeHeader);
+      window.addEventListener("scroll", handleHeaderState);
+      window.addEventListener("resize", debounce(initializeHeader, 200));
+    </script>
+  </body>
+</html>
